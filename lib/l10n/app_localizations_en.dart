@@ -217,7 +217,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get dueDate => 'Add due date';
 
   @override
-  String get save => 'Save';
+  String get save => 'Add to watchlist';
 
   @override
   String get delete => 'Delete';
@@ -281,4 +281,29 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get send => 'Send';
+
+  @override
+  String get trending => 'Trending';
+
+  @override
+  String get watchlist => 'Watchlist';
+
+  @override
+  String get searchMovies => 'Search movies';
+
+  @override
+  String get remove => 'Remove from watchlist';
+
+  @override
+  String get noMovies => 'No movies here yet.';
+
+  @override
+  String get moviesError => 'Movies couldn\'t be loaded.';
+
+  @override
+  String get noToken => 'Add a TMDb token to load movies (see README).';
+
+  @override
+  String get tmdbNotice =>
+      'This product uses the TMDB API but is not endorsed or certified by TMDB.';
 }

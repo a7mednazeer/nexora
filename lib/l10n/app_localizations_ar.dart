@@ -217,7 +217,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get dueDate => 'إضافة موعد';
 
   @override
-  String get save => 'حفظ';
+  String get save => 'أضف إلى قائمة المشاهدة';
 
   @override
   String get delete => 'حذف';
@@ -281,4 +281,29 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get send => 'إرسال';
+
+  @override
+  String get trending => 'الرائجة';
+
+  @override
+  String get watchlist => 'قائمة المشاهدة';
+
+  @override
+  String get searchMovies => 'ابحث عن فيلم';
+
+  @override
+  String get remove => 'أزل من قائمة المشاهدة';
+
+  @override
+  String get noMovies => 'لا توجد أفلام هنا بعد.';
+
+  @override
+  String get moviesError => 'تعذر تحميل الأفلام.';
+
+  @override
+  String get noToken => 'أضف رمز TMDb لتحميل الأفلام (راجع README).';
+
+  @override
+  String get tmdbNotice =>
+      'This product uses the TMDB API but is not endorsed or certified by TMDB.';
 }

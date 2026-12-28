@@ -512,7 +512,7 @@ abstract class AppLocalizations {
   /// No description provided for @save.
   ///
   /// In en, this message translates to:
-  /// **'Save'**
+  /// **'Add to watchlist'**
   String get save;
 
   /// No description provided for @delete.
@@ -640,6 +640,54 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Send'**
   String get send;
+
+  /// No description provided for @trending.
+  ///
+  /// In en, this message translates to:
+  /// **'Trending'**
+  String get trending;
+
+  /// No description provided for @watchlist.
+  ///
+  /// In en, this message translates to:
+  /// **'Watchlist'**
+  String get watchlist;
+
+  /// No description provided for @searchMovies.
+  ///
+  /// In en, this message translates to:
+  /// **'Search movies'**
+  String get searchMovies;
+
+  /// No description provided for @remove.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove from watchlist'**
+  String get remove;
+
+  /// No description provided for @noMovies.
+  ///
+  /// In en, this message translates to:
+  /// **'No movies here yet.'**
+  String get noMovies;
+
+  /// No description provided for @moviesError.
+  ///
+  /// In en, this message translates to:
+  /// **'Movies couldn\'t be loaded.'**
+  String get moviesError;
+
+  /// No description provided for @noToken.
+  ///
+  /// In en, this message translates to:
+  /// **'Add a TMDb token to load movies (see README).'**
+  String get noToken;
+
+  /// No description provided for @tmdbNotice.
+  ///
+  /// In en, this message translates to:
+  /// **'This product uses the TMDB API but is not endorsed or certified by TMDB.'**
+  String get tmdbNotice;
 }
 
 class _AppLocalizationsDelegate

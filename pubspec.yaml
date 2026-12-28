@@ -11,6 +11,7 @@ dependencies:
   go_router: any
   shared_preferences: any
   intl: any
+  dio: any
   firebase_core: any
   firebase_auth: any
   cloud_firestore: any

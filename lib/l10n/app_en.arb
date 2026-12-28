@@ -68,7 +68,7 @@
  "inProgress": "In progress",
  "completed": "Done",
  "dueDate": "Add due date",
- "save": "Save",
+ "save": "Add to watchlist",
  "delete": "Delete",
  "cancel": "Cancel",
  "deleteAsk": "Delete this task?",
@@ -89,5 +89,13 @@
  "noChats": "No chats yet. Start one with an email address.",
  "userNotFound": "No verified NEXORA user has that email.",
  "message": "Message",
- "send": "Send"
+ "send": "Send",
+ "trending": "Trending",
+ "watchlist": "Watchlist",
+ "searchMovies": "Search movies",
+ "remove": "Remove from watchlist",
+ "noMovies": "No movies here yet.",
+ "moviesError": "Movies couldn't be loaded.",
+ "noToken": "Add a TMDb token to load movies (see README).",
+ "tmdbNotice": "This product uses the TMDB API but is not endorsed or certified by TMDB."
 }

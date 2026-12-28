@@ -9,6 +9,8 @@ import 'features/productivity/data/firestore_tasks.dart';
 import 'features/productivity/domain/task.dart';
 import 'features/communication/data/firestore_chat.dart';
 import 'features/communication/domain/chat.dart';
+import 'features/entertainment/data/movie_repository_impl.dart';
+import 'features/entertainment/domain/movie.dart';
 import 'firebase_options.dart';
 import 'core/services/settings.dart';
 
@@ -24,6 +26,7 @@ Future<void> main() async {
       profileProvider.overrideWithValue(FirestoreProfileRepository()),
       tasksRepositoryProvider.overrideWithValue(FirestoreTasks()),
       chatProvider.overrideWithValue(FirestoreChat()),
+      moviesProvider.overrideWithValue(TmdbFirestoreMovies()),
     ],
     child: const NexoraApp(),
   ));

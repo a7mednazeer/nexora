@@ -6,6 +6,7 @@ import 'package:nexora/app/app.dart';
 import 'package:nexora/features/authentication/domain/auth_repository.dart';
 import 'package:nexora/features/productivity/domain/task.dart';
 import 'package:nexora/features/communication/domain/chat.dart';
+import 'package:nexora/features/entertainment/domain/movie.dart';
 import 'package:nexora/core/services/settings.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
@@ -95,6 +96,27 @@ class FakeChat implements ChatRepository {
   }
 }
 
+class FakeMovies implements MovieRepository {
+  final saved = <Movie>[];
+  final _events = StreamController<List<Movie>>.broadcast();
+  @override
+  bool get configured => true;
+  @override
+  Future<List<Movie>> find(String query, String language) async =>
+      const [Movie(id: 1, title: 'Arrival')];
+  @override
+  Stream<List<Movie>> watchlist(String userId) async* {
+    yield [...saved];
+    yield* _events.stream;
+  }
+
+  @override
+  Future<void> setSaved(String userId, Movie movie, bool value) async {
+    value ? saved.add(movie) : saved.removeWhere((m) => m.id == movie.id);
+    _events.add([...saved]);
+  }
+}
+
 void main() {
   testWidgets('switches to RTL and remembers onboarding', (tester) async {
     SharedPreferences.setMockInitialValues({'locale': 'en'});
@@ -102,6 +124,7 @@ void main() {
     final profiles = FakeProfiles();
     final tasks = FakeTasks();
     final chat = FakeChat();
+    final movies = FakeMovies();
     await tester.pumpWidget(ProviderScope(
       overrides: [
         prefsProvider.overrideWithValue(prefs),
@@ -109,6 +132,7 @@ void main() {
         profileProvider.overrideWithValue(profiles),
         tasksRepositoryProvider.overrideWithValue(tasks),
         chatProvider.overrideWithValue(chat),
+        moviesProvider.overrideWithValue(movies),
       ],
       child: const NexoraApp(),
     ));
@@ -161,6 +185,15 @@ void main() {
     await tester.tap(find.text('حفظ'));
     await tester.pumpAndSettle();
     expect(tasks.projects.single.name, 'NEXORA');
+
+    // Save a movie to the watchlist.
+    await tester.tap(find.widgetWithText(NavigationDestination, 'استكشف'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.widgetWithText(Tab, 'الأفلام'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.byIcon(Icons.bookmark_border));
+    await tester.pumpAndSettle();
+    expect(movies.saved.single.title, 'Arrival');
 
     // Start a chat and send a message.
     await tester.tap(find.byTooltip('التواصل'));

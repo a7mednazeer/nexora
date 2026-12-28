@@ -1,4 +1,4 @@
-# NEXORA: Sprints 01 to 06
+# NEXORA: Sprints 01 to 07
 
 1. `flutter create --org com.nexora --project-name nexora nexora` (skip if done)
 2. Unzip these files into that folder, replacing existing ones.
@@ -12,3 +12,14 @@
 7. `flutter analyze && flutter test`, then `flutter run`
 
 Not included yet: profile editing, App Check, security rules tests.
+
+## Movies
+
+Create a TMDb account, copy the API Read Access Token, and run:
+
+    flutter run --dart-define=TMDB_TOKEN=your_token
+
+The token is compiled into the app, so move these calls behind a Cloud
+Function before release. Add the TMDB logo required by its attribution terms.
+For Android release builds, confirm `android/app/src/main/AndroidManifest.xml`
+declares the `INTERNET` permission.

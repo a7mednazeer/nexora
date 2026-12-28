@@ -94,5 +94,15 @@ service cloud.firestore {
           && request.resource.data.sentAt == request.time;
       }
     }
+    match /users/{userId}/watchlist/{movieId} {
+      allow read, delete: if verified() && request.auth.uid == userId;
+      allow create, update: if verified() && request.auth.uid == userId
+        && request.resource.data.keys().hasOnly(
+            ['title', 'overview', 'poster', 'rating', 'released'])
+        && request.resource.data.title is string
+        && request.resource.data.title.size() <= 300
+        && request.resource.data.overview is string
+        && request.resource.data.overview.size() <= 5000;
+    }
   }
 }

@@ -68,7 +68,7 @@
  "inProgress": "جارية",
  "completed": "منجزة",
  "dueDate": "إضافة موعد",
- "save": "حفظ",
+ "save": "أضف إلى قائمة المشاهدة",
  "delete": "حذف",
  "cancel": "إلغاء",
  "deleteAsk": "هل تريد حذف هذه المهمة؟",
@@ -89,5 +89,13 @@
  "noChats": "لا توجد محادثات بعد. ابدأ واحدة بالبريد الإلكتروني.",
  "userNotFound": "لا يوجد مستخدم مؤكد بهذا البريد.",
  "message": "رسالة",
- "send": "إرسال"
+ "send": "إرسال",
+ "trending": "الرائجة",
+ "watchlist": "قائمة المشاهدة",
+ "searchMovies": "ابحث عن فيلم",
+ "remove": "أزل من قائمة المشاهدة",
+ "noMovies": "لا توجد أفلام هنا بعد.",
+ "moviesError": "تعذر تحميل الأفلام.",
+ "noToken": "أضف رمز TMDb لتحميل الأفلام (راجع README).",
+ "tmdbNotice": "This product uses the TMDB API but is not endorsed or certified by TMDB."
 }
