@@ -12,6 +12,7 @@ class Task {
     this.priority = Priority.medium,
     this.status = TaskStatus.pending,
     this.dueDate,
+    this.projectId,
   });
 
   final String id;
@@ -20,6 +21,7 @@ class Task {
   final Priority priority;
   final TaskStatus status;
   final DateTime? dueDate;
+  final String? projectId;
 
   bool get done => status == TaskStatus.completed;
 
@@ -36,10 +38,21 @@ class Task {
         priority: priority,
         status: status ?? this.status,
         dueDate: dueDate,
+        projectId: projectId,
       );
 }
 
+class Project {
+  const Project({required this.id, required this.name});
+  final String id;
+  final String name;
+}
+
 abstract interface class TasksRepository {
+  Stream<List<Project>> watchProjects(String userId);
+  Future<void> addProject(String userId, String name);
+  Future<void> deleteProject(String id);
+
   Stream<List<Task>> watch(String userId);
 
   /// Creates the task when its id is empty.

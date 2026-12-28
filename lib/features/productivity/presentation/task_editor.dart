@@ -20,6 +20,7 @@ class _EditorState extends ConsumerState<TaskEditor> {
   late Priority _priority = widget.task?.priority ?? Priority.medium;
   late TaskStatus _status = widget.task?.status ?? TaskStatus.pending;
   late DateTime? _due = widget.task?.dueDate;
+  late String? _project = widget.task?.projectId;
 
   @override
   void dispose() {
@@ -42,6 +43,7 @@ class _EditorState extends ConsumerState<TaskEditor> {
             priority: _priority,
             status: _status,
             dueDate: _due,
+            projectId: _project,
           )),
     );
     Navigator.pop(context);
@@ -86,6 +88,7 @@ class _EditorState extends ConsumerState<TaskEditor> {
   @override
   Widget build(BuildContext context) {
     final l = AppLocalizations.of(context)!;
+    final projects = ref.watch(projectsProvider).value ?? const <Project>[];
     return SingleChildScrollView(
       padding: EdgeInsets.fromLTRB(
           20, 20, 20, 20 + MediaQuery.viewInsetsOf(context).bottom),
@@ -113,6 +116,18 @@ class _EditorState extends ConsumerState<TaskEditor> {
           Text(l.status),
           _choice(TaskStatus.values, [l.pending, l.inProgress, l.completed],
               _status, (v) => _status = v),
+          if (projects.isNotEmpty)
+            Wrap(spacing: 8, children: [
+              for (final (id, name) in <(String?, String)>[
+                (null, l.noProject),
+                for (final p in projects) (p.id, p.name),
+              ])
+                ChoiceChip(
+                  label: Text(name),
+                  selected: _project == id,
+                  onSelected: (_) => setState(() => _project = id),
+                ),
+            ]),
           TextButton.icon(
             icon: const Icon(Icons.event),
             label: Text(_due == null

@@ -5,6 +5,30 @@ class FirestoreTasks implements TasksRepository {
   CollectionReference<Map<String, dynamic>> get _tasks =>
       FirebaseFirestore.instance.collection('tasks');
 
+  CollectionReference<Map<String, dynamic>> get _projects =>
+      FirebaseFirestore.instance.collection('projects');
+
+  @override
+  Stream<List<Project>> watchProjects(String userId) => _projects
+      .where('userId', isEqualTo: userId)
+      .snapshots()
+      .map((snap) => [
+            for (final doc in snap.docs)
+              Project(id: doc.id, name: doc.data()['name'] as String? ?? ''),
+          ]);
+
+  @override
+  Future<void> addProject(String userId, String name) async {
+    await _projects.add({
+      'userId': userId,
+      'name': name,
+      'createdAt': FieldValue.serverTimestamp(),
+    });
+  }
+
+  @override
+  Future<void> deleteProject(String id) => _projects.doc(id).delete();
+
   @override
   Stream<List<Task>> watch(String userId) =>
       _tasks.where('userId', isEqualTo: userId).snapshots().map((snap) => [
@@ -20,6 +44,7 @@ class FirestoreTasks implements TasksRepository {
         status:
             TaskStatus.values.asNameMap()[d['status']] ?? TaskStatus.pending,
         dueDate: (d['dueDate'] as Timestamp?)?.toDate(),
+        projectId: d['projectId'] as String?,
       );
 
   @override
@@ -32,6 +57,7 @@ class FirestoreTasks implements TasksRepository {
       'status': task.status.name,
       'dueDate':
           task.dueDate == null ? null : Timestamp.fromDate(task.dueDate!),
+      'projectId': task.projectId,
       'updatedAt': FieldValue.serverTimestamp(),
     };
     if (task.id.isEmpty) {

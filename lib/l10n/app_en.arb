@@ -75,5 +75,14 @@
  "noTasks": "No tasks yet. Add your first one.",
  "errTitle": "Enter a title.",
  "errSave": "The change couldn't be saved.",
- "errLoad": "Tasks couldn't be loaded."
+ "errLoad": "Tasks couldn't be loaded.",
+ "list": "List",
+ "calendar": "Calendar",
+ "projects": "Projects",
+ "newProject": "New project",
+ "projectName": "Project name",
+ "noProject": "No project",
+ "noProjects": "No projects yet.",
+ "dayEmpty": "Nothing due on this day.",
+ "deleteProject": "Delete this project? Its tasks are kept."
 }

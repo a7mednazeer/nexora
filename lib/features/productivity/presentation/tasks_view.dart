@@ -5,12 +5,28 @@ import '../../../l10n/app_localizations.dart';
 import '../../authentication/domain/auth_repository.dart';
 import '../domain/task.dart';
 import 'task_editor.dart';
+import 'task_tile.dart';
+import 'planning_tabs.dart';
 
 final tasksProvider = StreamProvider.autoDispose<List<Task>>((ref) {
   final user = ref.watch(authProvider).currentUser;
   if (user == null) return Stream.value(const []);
   return ref.watch(tasksRepositoryProvider).watch(user.id);
 });
+
+final projectsProvider = StreamProvider.autoDispose<List<Project>>((ref) {
+  final user = ref.watch(authProvider).currentUser;
+  if (user == null) return Stream.value(const []);
+  return ref.watch(tasksRepositoryProvider).watchProjects(user.id);
+});
+
+void editTask(BuildContext context, [Task? task]) =>
+    showModalBottomSheet<void>(
+      context: context,
+      isScrollControlled: true,
+      useSafeArea: true,
+      builder: (_) => TaskEditor(task: task),
+    );
 
 /// Writes are not awaited: offline, Firestore completes them only after sync.
 void write(BuildContext context, Future<void> operation) {
@@ -29,26 +45,40 @@ int compareTasks(Task a, Task b) {
   return byDate != 0 ? byDate : b.priority.index - a.priority.index;
 }
 
-class TasksView extends ConsumerWidget {
+class TasksView extends StatelessWidget {
   const TasksView({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    final l = AppLocalizations.of(context)!;
+    return DefaultTabController(
+      length: 3,
+      child: Column(children: [
+        TabBar(tabs: [
+          Tab(text: l.list),
+          Tab(text: l.calendar),
+          Tab(text: l.projects),
+        ]),
+        const Expanded(
+          child: TabBarView(
+              children: [TaskListTab(), CalendarTab(), ProjectsTab()]),
+        ),
+      ]),
+    );
+  }
+}
+
+class TaskListTab extends ConsumerWidget {
+  const TaskListTab({super.key});
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final l = AppLocalizations.of(context)!;
-    final dates = MaterialLocalizations.of(context);
-    final error = Theme.of(context).colorScheme.error;
-
-    void edit([Task? task]) => showModalBottomSheet<void>(
-          context: context,
-          isScrollControlled: true,
-          useSafeArea: true,
-          builder: (_) => TaskEditor(task: task),
-        );
-
     return Scaffold(
       floatingActionButton: FloatingActionButton(
+        heroTag: 'newTask',
         tooltip: l.newTask,
-        onPressed: edit,
+        onPressed: () => editTask(context),
         child: const Icon(Icons.add),
       ),
       body: ref.watch(tasksProvider).when(
@@ -57,50 +87,11 @@ class TasksView extends ConsumerWidget {
             data: (items) {
               if (items.isEmpty) return Center(child: Text(l.noTasks));
               final tasks = [...items]..sort(compareTasks);
-              return ListView.builder(
+              return ListView(
                 padding: const EdgeInsets.only(bottom: 88),
-                itemCount: tasks.length,
-                itemBuilder: (context, i) {
-                  final t = tasks[i];
-                  final priority =
-                      [l.low, l.medium, l.high][t.priority.index];
-                  return ListTile(
-                    key: ValueKey(t.id),
-                    leading: Checkbox(
-                      value: t.done,
-                      semanticLabel: t.title,
-                      onChanged: (v) {
-                        final user = ref.read(authProvider).currentUser!;
-                        write(
-                          context,
-                          ref.read(tasksRepositoryProvider).save(
-                              user.id,
-                              t.copyWith(
-                                  status: v!
-                                      ? TaskStatus.completed
-                                      : TaskStatus.pending)),
-                        );
-                      },
-                    ),
-                    title: Text(t.title,
-                        style: t.done
-                            ? const TextStyle(
-                                decoration: TextDecoration.lineThrough)
-                            : null),
-                    subtitle: Text(
-                      [
-                        priority,
-                        if (t.status == TaskStatus.inProgress) l.inProgress,
-                        if (t.dueDate != null)
-                          dates.formatMediumDate(t.dueDate!),
-                      ].join(l.localeName == 'ar' ? '، ' : ', '),
-                      style: t.isOverdue(DateTime.now())
-                          ? TextStyle(color: error)
-                          : null,
-                    ),
-                    onTap: () => edit(t),
-                  );
-                },
+                children: [
+                  for (final t in tasks) TaskTile(t, key: ValueKey(t.id)),
+                ],
               );
             },
           ),

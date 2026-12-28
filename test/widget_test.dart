@@ -33,6 +33,26 @@ class FakeProfiles implements ProfileRepository {
 class FakeTasks implements TasksRepository {
   final items = <String, Task>{};
   final _events = StreamController<List<Task>>.broadcast();
+  final projects = <Project>[];
+  final _projectEvents = StreamController<List<Project>>.broadcast();
+  @override
+  Stream<List<Project>> watchProjects(String userId) async* {
+    yield [...projects];
+    yield* _projectEvents.stream;
+  }
+
+  @override
+  Future<void> addProject(String userId, String name) async {
+    projects.add(Project(id: 'p${projects.length}', name: name));
+    _projectEvents.add([...projects]);
+  }
+
+  @override
+  Future<void> deleteProject(String id) async {
+    projects.removeWhere((p) => p.id == id);
+    _projectEvents.add([...projects]);
+  }
+
   @override
   Stream<List<Task>> watch(String userId) async* {
     yield items.values.toList();
@@ -107,6 +127,16 @@ void main() {
     await tester.tap(find.byType(Checkbox));
     await tester.pumpAndSettle();
     expect(tasks.items.values.single.status, TaskStatus.completed);
+
+    // Create a project.
+    await tester.tap(find.text('المشاريع'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.byType(FloatingActionButton));
+    await tester.pumpAndSettle();
+    await tester.enterText(find.byType(TextField), 'NEXORA');
+    await tester.tap(find.text('حفظ'));
+    await tester.pumpAndSettle();
+    expect(tasks.projects.single.name, 'NEXORA');
     expect(prefs.getBool('onboarded'), isTrue);
   });
 }

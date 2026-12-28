@@ -239,4 +239,31 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get errLoad => 'تعذر تحميل المهام.';
+
+  @override
+  String get list => 'القائمة';
+
+  @override
+  String get calendar => 'التقويم';
+
+  @override
+  String get projects => 'المشاريع';
+
+  @override
+  String get newProject => 'مشروع جديد';
+
+  @override
+  String get projectName => 'اسم المشروع';
+
+  @override
+  String get noProject => 'بدون مشروع';
+
+  @override
+  String get noProjects => 'لا توجد مشاريع بعد.';
+
+  @override
+  String get dayEmpty => 'لا توجد مهام مستحقة في هذا اليوم.';
+
+  @override
+  String get deleteProject => 'هل تريد حذف المشروع؟ ستبقى مهامه.';
 }

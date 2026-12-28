@@ -239,4 +239,31 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get errLoad => 'Tasks couldn\'t be loaded.';
+
+  @override
+  String get list => 'List';
+
+  @override
+  String get calendar => 'Calendar';
+
+  @override
+  String get projects => 'Projects';
+
+  @override
+  String get newProject => 'New project';
+
+  @override
+  String get projectName => 'Project name';
+
+  @override
+  String get noProject => 'No project';
+
+  @override
+  String get noProjects => 'No projects yet.';
+
+  @override
+  String get dayEmpty => 'Nothing due on this day.';
+
+  @override
+  String get deleteProject => 'Delete this project? Its tasks are kept.';
 }
