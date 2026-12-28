@@ -430,6 +430,132 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Films and watchlists'**
   String get dMovies;
+
+  /// No description provided for @newTask.
+  ///
+  /// In en, this message translates to:
+  /// **'New task'**
+  String get newTask;
+
+  /// No description provided for @editTask.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit task'**
+  String get editTask;
+
+  /// No description provided for @title.
+  ///
+  /// In en, this message translates to:
+  /// **'Title'**
+  String get title;
+
+  /// No description provided for @description.
+  ///
+  /// In en, this message translates to:
+  /// **'Description'**
+  String get description;
+
+  /// No description provided for @priority.
+  ///
+  /// In en, this message translates to:
+  /// **'Priority'**
+  String get priority;
+
+  /// No description provided for @low.
+  ///
+  /// In en, this message translates to:
+  /// **'Low'**
+  String get low;
+
+  /// No description provided for @medium.
+  ///
+  /// In en, this message translates to:
+  /// **'Medium'**
+  String get medium;
+
+  /// No description provided for @high.
+  ///
+  /// In en, this message translates to:
+  /// **'High'**
+  String get high;
+
+  /// No description provided for @status.
+  ///
+  /// In en, this message translates to:
+  /// **'Status'**
+  String get status;
+
+  /// No description provided for @pending.
+  ///
+  /// In en, this message translates to:
+  /// **'To do'**
+  String get pending;
+
+  /// No description provided for @inProgress.
+  ///
+  /// In en, this message translates to:
+  /// **'In progress'**
+  String get inProgress;
+
+  /// No description provided for @completed.
+  ///
+  /// In en, this message translates to:
+  /// **'Done'**
+  String get completed;
+
+  /// No description provided for @dueDate.
+  ///
+  /// In en, this message translates to:
+  /// **'Add due date'**
+  String get dueDate;
+
+  /// No description provided for @save.
+  ///
+  /// In en, this message translates to:
+  /// **'Save'**
+  String get save;
+
+  /// No description provided for @delete.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete'**
+  String get delete;
+
+  /// No description provided for @cancel.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel'**
+  String get cancel;
+
+  /// No description provided for @deleteAsk.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete this task?'**
+  String get deleteAsk;
+
+  /// No description provided for @noTasks.
+  ///
+  /// In en, this message translates to:
+  /// **'No tasks yet. Add your first one.'**
+  String get noTasks;
+
+  /// No description provided for @errTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a title.'**
+  String get errTitle;
+
+  /// No description provided for @errSave.
+  ///
+  /// In en, this message translates to:
+  /// **'The change couldn\'t be saved.'**
+  String get errSave;
+
+  /// No description provided for @errLoad.
+  ///
+  /// In en, this message translates to:
+  /// **'Tasks couldn\'t be loaded.'**
+  String get errLoad;
 }
 
 class _AppLocalizationsDelegate

@@ -5,6 +5,8 @@ import 'package:shared_preferences/shared_preferences.dart';
 import 'app/app.dart';
 import 'features/authentication/data/firebase_repositories.dart';
 import 'features/authentication/domain/auth_repository.dart';
+import 'features/productivity/data/firestore_tasks.dart';
+import 'features/productivity/domain/task.dart';
 import 'firebase_options.dart';
 import 'core/services/settings.dart';
 
@@ -18,6 +20,7 @@ Future<void> main() async {
       prefsProvider.overrideWithValue(prefs),
       authProvider.overrideWithValue(FirebaseAuthRepository()),
       profileProvider.overrideWithValue(FirestoreProfileRepository()),
+      tasksRepositoryProvider.overrideWithValue(FirestoreTasks()),
     ],
     child: const NexoraApp(),
   ));

@@ -5,6 +5,7 @@ import '../../../core/services/settings.dart';
 import '../../authentication/domain/auth_repository.dart';
 import '../../../l10n/app_localizations.dart';
 import 'modules.dart';
+import '../../productivity/presentation/tasks_view.dart';
 
 class HomeScreen extends ConsumerStatefulWidget {
   const HomeScreen({super.key});
@@ -61,6 +62,7 @@ class _HomeState extends ConsumerState<HomeScreen> {
       ]),
       body: switch (_tab) {
         0 => _dashboard(l),
+        1 => const TasksView(),
         3 => _exploreView(l),
         4 => _settings(l),
         _ => Center(child: Text(l.soon)),

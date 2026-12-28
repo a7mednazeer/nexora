@@ -4,6 +4,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:nexora/app/app.dart';
 import 'package:nexora/features/authentication/domain/auth_repository.dart';
+import 'package:nexora/features/productivity/domain/task.dart';
 import 'package:nexora/core/services/settings.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
@@ -29,16 +30,41 @@ class FakeProfiles implements ProfileRepository {
   Future<void> ensure(AppUser user) async => saved.add(user.id);
 }
 
+class FakeTasks implements TasksRepository {
+  final items = <String, Task>{};
+  final _events = StreamController<List<Task>>.broadcast();
+  @override
+  Stream<List<Task>> watch(String userId) async* {
+    yield items.values.toList();
+    yield* _events.stream;
+  }
+
+  @override
+  Future<void> save(String userId, Task task) async {
+    final id = task.id.isEmpty ? '${items.length}' : task.id;
+    items[id] = task.copyWith(id: id);
+    _events.add(items.values.toList());
+  }
+
+  @override
+  Future<void> delete(String id) async {
+    items.remove(id);
+    _events.add(items.values.toList());
+  }
+}
+
 void main() {
   testWidgets('switches to RTL and remembers onboarding', (tester) async {
     SharedPreferences.setMockInitialValues({'locale': 'en'});
     final prefs = await SharedPreferences.getInstance();
     final profiles = FakeProfiles();
+    final tasks = FakeTasks();
     await tester.pumpWidget(ProviderScope(
       overrides: [
         prefsProvider.overrideWithValue(prefs),
         authProvider.overrideWithValue(FakeAuth()),
         profileProvider.overrideWithValue(profiles),
+        tasksRepositoryProvider.overrideWithValue(tasks),
       ],
       child: const NexoraApp(),
     ));
@@ -68,6 +94,19 @@ void main() {
     await tester.tap(find.byType(ListTile));
     await tester.pumpAndSettle();
     expect(find.byType(TabBar), findsOneWidget);
+
+    // Create a task, then complete it.
+    await tester.tap(find.widgetWithText(NavigationDestination, 'المهام'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.byType(FloatingActionButton));
+    await tester.pumpAndSettle();
+    await tester.enterText(find.byType(TextFormField).first, 'Ship it');
+    await tester.ensureVisible(find.text('حفظ'));
+    await tester.tap(find.text('حفظ'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.byType(Checkbox));
+    await tester.pumpAndSettle();
+    expect(tasks.items.values.single.status, TaskStatus.completed);
     expect(prefs.getBool('onboarded'), isTrue);
   });
 }

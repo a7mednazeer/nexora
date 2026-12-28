@@ -176,4 +176,67 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get dMovies => 'Films and watchlists';
+
+  @override
+  String get newTask => 'New task';
+
+  @override
+  String get editTask => 'Edit task';
+
+  @override
+  String get title => 'Title';
+
+  @override
+  String get description => 'Description';
+
+  @override
+  String get priority => 'Priority';
+
+  @override
+  String get low => 'Low';
+
+  @override
+  String get medium => 'Medium';
+
+  @override
+  String get high => 'High';
+
+  @override
+  String get status => 'Status';
+
+  @override
+  String get pending => 'To do';
+
+  @override
+  String get inProgress => 'In progress';
+
+  @override
+  String get completed => 'Done';
+
+  @override
+  String get dueDate => 'Add due date';
+
+  @override
+  String get save => 'Save';
+
+  @override
+  String get delete => 'Delete';
+
+  @override
+  String get cancel => 'Cancel';
+
+  @override
+  String get deleteAsk => 'Delete this task?';
+
+  @override
+  String get noTasks => 'No tasks yet. Add your first one.';
+
+  @override
+  String get errTitle => 'Enter a title.';
+
+  @override
+  String get errSave => 'The change couldn\'t be saved.';
+
+  @override
+  String get errLoad => 'Tasks couldn\'t be loaded.';
 }

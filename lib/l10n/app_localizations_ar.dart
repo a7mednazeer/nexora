@@ -176,4 +176,67 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get dMovies => 'الأفلام وقوائم المشاهدة';
+
+  @override
+  String get newTask => 'مهمة جديدة';
+
+  @override
+  String get editTask => 'تعديل المهمة';
+
+  @override
+  String get title => 'العنوان';
+
+  @override
+  String get description => 'الوصف';
+
+  @override
+  String get priority => 'الأولوية';
+
+  @override
+  String get low => 'منخفضة';
+
+  @override
+  String get medium => 'متوسطة';
+
+  @override
+  String get high => 'عالية';
+
+  @override
+  String get status => 'الحالة';
+
+  @override
+  String get pending => 'للتنفيذ';
+
+  @override
+  String get inProgress => 'جارية';
+
+  @override
+  String get completed => 'منجزة';
+
+  @override
+  String get dueDate => 'إضافة موعد';
+
+  @override
+  String get save => 'حفظ';
+
+  @override
+  String get delete => 'حذف';
+
+  @override
+  String get cancel => 'إلغاء';
+
+  @override
+  String get deleteAsk => 'هل تريد حذف هذه المهمة؟';
+
+  @override
+  String get noTasks => 'لا توجد مهام بعد. أضف مهمتك الأولى.';
+
+  @override
+  String get errTitle => 'أدخل عنواناً.';
+
+  @override
+  String get errSave => 'تعذر حفظ التغيير.';
+
+  @override
+  String get errLoad => 'تعذر تحميل المهام.';
 }
