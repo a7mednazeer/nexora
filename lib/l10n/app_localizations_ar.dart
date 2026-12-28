@@ -131,4 +131,49 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get errGeneric => 'حدث خطأ. حاول مرة أخرى.';
+
+  @override
+  String get connect => 'التواصل';
+
+  @override
+  String get market => 'المتجر';
+
+  @override
+  String get discover => 'الأخبار';
+
+  @override
+  String get movies => 'الأفلام';
+
+  @override
+  String get search => 'بحث';
+
+  @override
+  String get notifications => 'الإشعارات';
+
+  @override
+  String get noNotifications => 'لا توجد إشعارات بعد.';
+
+  @override
+  String get noResults => 'لا توجد نتائج. جرّب كلمة أخرى.';
+
+  @override
+  String get greeting => 'ماذا تريد أن تفعل؟';
+
+  @override
+  String get askAi => 'اسأل مساعد NEXORA';
+
+  @override
+  String get dTasks => 'المهام والمشاريع';
+
+  @override
+  String get dConnect => 'الرسائل والمجموعات';
+
+  @override
+  String get dMarket => 'المنتجات والطلبات';
+
+  @override
+  String get dDiscover => 'الأخبار والمقالات';
+
+  @override
+  String get dMovies => 'الأفلام وقوائم المشاهدة';
 }

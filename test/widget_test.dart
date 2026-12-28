@@ -59,6 +59,15 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.byType(NavigationBar), findsOneWidget);
     expect(profiles.saved, ['u1']);
+
+    // Arabic search jumps to the matching module.
+    await tester.tap(find.byIcon(Icons.search));
+    await tester.pumpAndSettle();
+    await tester.enterText(find.byType(TextField), 'المتجر');
+    await tester.pumpAndSettle();
+    await tester.tap(find.byType(ListTile));
+    await tester.pumpAndSettle();
+    expect(find.byType(TabBar), findsOneWidget);
     expect(prefs.getBool('onboarded'), isTrue);
   });
 }

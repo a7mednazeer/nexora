@@ -131,4 +131,49 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get errGeneric => 'Something went wrong. Try again.';
+
+  @override
+  String get connect => 'Connect';
+
+  @override
+  String get market => 'Market';
+
+  @override
+  String get discover => 'Discover';
+
+  @override
+  String get movies => 'Movies';
+
+  @override
+  String get search => 'Search';
+
+  @override
+  String get notifications => 'Notifications';
+
+  @override
+  String get noNotifications => 'No notifications yet.';
+
+  @override
+  String get noResults => 'Nothing matches. Try another word.';
+
+  @override
+  String get greeting => 'What would you like to do?';
+
+  @override
+  String get askAi => 'Ask NEXORA AI';
+
+  @override
+  String get dTasks => 'Tasks and projects';
+
+  @override
+  String get dConnect => 'Messages and groups';
+
+  @override
+  String get dMarket => 'Products and orders';
+
+  @override
+  String get dDiscover => 'News and articles';
+
+  @override
+  String get dMovies => 'Films and watchlists';
 }

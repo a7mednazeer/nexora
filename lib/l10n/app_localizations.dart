@@ -340,6 +340,96 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Something went wrong. Try again.'**
   String get errGeneric;
+
+  /// No description provided for @connect.
+  ///
+  /// In en, this message translates to:
+  /// **'Connect'**
+  String get connect;
+
+  /// No description provided for @market.
+  ///
+  /// In en, this message translates to:
+  /// **'Market'**
+  String get market;
+
+  /// No description provided for @discover.
+  ///
+  /// In en, this message translates to:
+  /// **'Discover'**
+  String get discover;
+
+  /// No description provided for @movies.
+  ///
+  /// In en, this message translates to:
+  /// **'Movies'**
+  String get movies;
+
+  /// No description provided for @search.
+  ///
+  /// In en, this message translates to:
+  /// **'Search'**
+  String get search;
+
+  /// No description provided for @notifications.
+  ///
+  /// In en, this message translates to:
+  /// **'Notifications'**
+  String get notifications;
+
+  /// No description provided for @noNotifications.
+  ///
+  /// In en, this message translates to:
+  /// **'No notifications yet.'**
+  String get noNotifications;
+
+  /// No description provided for @noResults.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing matches. Try another word.'**
+  String get noResults;
+
+  /// No description provided for @greeting.
+  ///
+  /// In en, this message translates to:
+  /// **'What would you like to do?'**
+  String get greeting;
+
+  /// No description provided for @askAi.
+  ///
+  /// In en, this message translates to:
+  /// **'Ask NEXORA AI'**
+  String get askAi;
+
+  /// No description provided for @dTasks.
+  ///
+  /// In en, this message translates to:
+  /// **'Tasks and projects'**
+  String get dTasks;
+
+  /// No description provided for @dConnect.
+  ///
+  /// In en, this message translates to:
+  /// **'Messages and groups'**
+  String get dConnect;
+
+  /// No description provided for @dMarket.
+  ///
+  /// In en, this message translates to:
+  /// **'Products and orders'**
+  String get dMarket;
+
+  /// No description provided for @dDiscover.
+  ///
+  /// In en, this message translates to:
+  /// **'News and articles'**
+  String get dDiscover;
+
+  /// No description provided for @dMovies.
+  ///
+  /// In en, this message translates to:
+  /// **'Films and watchlists'**
+  String get dMovies;
 }
 
 class _AppLocalizationsDelegate

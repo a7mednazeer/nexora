@@ -6,6 +6,7 @@ import '../../features/authentication/domain/auth_repository.dart';
 import '../../features/authentication/presentation/login_screen.dart';
 import '../../features/authentication/presentation/verify_screen.dart';
 import '../../features/home/presentation/home_screen.dart';
+import '../../features/home/presentation/secondary_screens.dart';
 import '../../features/onboarding/presentation/onboarding_screen.dart';
 import '../../features/onboarding/presentation/splash_screen.dart';
 
@@ -34,13 +35,22 @@ final routerProvider = Provider<GoRouter>((ref) {
     final user = auth.currentUser;
     if (user == null) return path == '/login' ? null : '/login';
     if (!user.verified) return path == '/verify' ? null : '/verify';
-    return path == '/home' ? null : '/home';
+    return path.startsWith('/home') ? null : '/home';
   }, routes: [
     GoRoute(path: '/login', builder: (_, __) => const LoginScreen()),
     GoRoute(path: '/verify', builder: (_, __) => const VerifyScreen()),
     GoRoute(path: '/', builder: (_, __) => const SplashScreen()),
     GoRoute(path: '/onboarding', builder: (_, __) => const OnboardingScreen()),
-    GoRoute(path: '/home', builder: (_, __) => const HomeScreen()),
+    GoRoute(
+        path: '/home',
+        builder: (_, __) => const HomeScreen(),
+        routes: [
+          GoRoute(path: 'search', builder: (_, __) => const SearchScreen()),
+          GoRoute(
+              path: 'notifications',
+              builder: (_, __) => const NotificationsScreen()),
+          GoRoute(path: 'connect', builder: (_, __) => const ConnectScreen()),
+        ]),
   ]);
   ref.onDispose(() {
     sub.cancel();

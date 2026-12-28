@@ -39,5 +39,20 @@
  "errCredentials": "Email or password is incorrect.",
  "errInUse": "That email already has an account. Sign in instead.",
  "errNetwork": "No connection. Check your network and try again.",
- "errGeneric": "Something went wrong. Try again."
+ "errGeneric": "Something went wrong. Try again.",
+ "connect": "Connect",
+ "market": "Market",
+ "discover": "Discover",
+ "movies": "Movies",
+ "search": "Search",
+ "notifications": "Notifications",
+ "noNotifications": "No notifications yet.",
+ "noResults": "Nothing matches. Try another word.",
+ "greeting": "What would you like to do?",
+ "askAi": "Ask NEXORA AI",
+ "dTasks": "Tasks and projects",
+ "dConnect": "Messages and groups",
+ "dMarket": "Products and orders",
+ "dDiscover": "News and articles",
+ "dMovies": "Films and watchlists"
 }

@@ -1,8 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
 import '../../../core/services/settings.dart';
 import '../../authentication/domain/auth_repository.dart';
 import '../../../l10n/app_localizations.dart';
+import 'modules.dart';
 
 class HomeScreen extends ConsumerStatefulWidget {
   const HomeScreen({super.key});
@@ -12,6 +14,25 @@ class HomeScreen extends ConsumerStatefulWidget {
 
 class _HomeState extends ConsumerState<HomeScreen> {
   int _tab = 0;
+  int _explore = 0;
+
+  void _open(Module m) {
+    if (m.id == 'connect') {
+      context.push('/home/connect');
+      return;
+    }
+    setState(() {
+      _tab = m.tab;
+      _explore = m.section;
+    });
+  }
+
+  Future<void> _search() async {
+    final id = await context.push<String>('/home/search');
+    if (id == null || !mounted) return;
+    _open(modulesOf(AppLocalizations.of(context)!)
+        .firstWhere((m) => m.id == id));
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -24,8 +45,26 @@ class _HomeState extends ConsumerState<HomeScreen> {
       (Icons.person_outline, l.profile),
     ];
     return Scaffold(
-      appBar: AppBar(title: Text(tabs[_tab].$2)),
-      body: _tab == 4 ? _settings(l) : Center(child: Text(l.soon)),
+      appBar: AppBar(title: Text(tabs[_tab].$2), actions: [
+        IconButton(
+            tooltip: l.search,
+            icon: const Icon(Icons.search),
+            onPressed: _search),
+        IconButton(
+            tooltip: l.connect,
+            icon: const Icon(Icons.forum_outlined),
+            onPressed: () => context.push('/home/connect')),
+        IconButton(
+            tooltip: l.notifications,
+            icon: const Icon(Icons.notifications_none),
+            onPressed: () => context.push('/home/notifications')),
+      ]),
+      body: switch (_tab) {
+        0 => _dashboard(l),
+        3 => _exploreView(l),
+        4 => _settings(l),
+        _ => Center(child: Text(l.soon)),
+      },
       bottomNavigationBar: NavigationBar(
         selectedIndex: _tab,
         onDestinationSelected: (i) => setState(() => _tab = i),
@@ -36,6 +75,50 @@ class _HomeState extends ConsumerState<HomeScreen> {
       ),
     );
   }
+
+  Widget _dashboard(AppLocalizations l) =>
+      ListView(padding: const EdgeInsets.all(20), children: [
+        Text(l.greeting, style: Theme.of(context).textTheme.headlineMedium),
+        const SizedBox(height: 16),
+        FilledButton.icon(
+          onPressed: () => setState(() => _tab = 2),
+          icon: const Icon(Icons.auto_awesome),
+          label: Text(l.askAi),
+        ),
+        const SizedBox(height: 16),
+        for (final m in modulesOf(l))
+          Card(
+            margin: const EdgeInsets.only(bottom: 12),
+            child: ListTile(
+              contentPadding:
+                  const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
+              leading: Icon(m.icon, color: m.color, size: 32),
+              title: Text(m.title),
+              subtitle: Text(m.subtitle),
+              onTap: () => _open(m),
+            ),
+          ),
+      ]);
+
+  Widget _exploreView(AppLocalizations l) => DefaultTabController(
+        length: 3,
+        initialIndex: _explore,
+        child: Column(children: [
+          TabBar(
+            onTap: (i) => _explore = i,
+            tabs: [
+              Tab(text: l.market),
+              Tab(text: l.discover),
+              Tab(text: l.movies),
+            ],
+          ),
+          Expanded(
+            child: TabBarView(children: [
+              for (var i = 0; i < 3; i++) Center(child: Text(l.soon)),
+            ]),
+          ),
+        ]),
+      );
 
   Widget _settings(AppLocalizations l) {
     final names = {
