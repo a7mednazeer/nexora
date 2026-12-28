@@ -15,7 +15,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get next => 'التالي';
 
   @override
-  String get start => 'ابدأ الآن';
+  String get start => 'بدء';
 
   @override
   String get tagline => 'كل شيء متصل. تجربة ذكية واحدة.';
@@ -266,4 +266,19 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get deleteProject => 'هل تريد حذف المشروع؟ ستبقى مهامه.';
+
+  @override
+  String get newChat => 'محادثة جديدة';
+
+  @override
+  String get noChats => 'لا توجد محادثات بعد. ابدأ واحدة بالبريد الإلكتروني.';
+
+  @override
+  String get userNotFound => 'لا يوجد مستخدم مؤكد بهذا البريد.';
+
+  @override
+  String get message => 'رسالة';
+
+  @override
+  String get send => 'إرسال';
 }

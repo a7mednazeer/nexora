@@ -62,10 +62,16 @@ class FirestoreProfileRepository implements ProfileRepository {
   @override
   Future<void> ensure(AppUser user) async {
     final doc = FirebaseFirestore.instance.collection('users').doc(user.id);
-    if ((await doc.get()).exists) return;
-    await doc.set({
-      'email': user.email,
-      'createdAt': FieldValue.serverTimestamp(),
-    });
+    if (!(await doc.get()).exists) {
+      await doc.set({
+        'email': user.email,
+        'createdAt': FieldValue.serverTimestamp(),
+      });
+    }
+    // Lets others start a chat with this exact email. It cannot be listed.
+    final lookup = FirebaseFirestore.instance
+        .collection('userLookup')
+        .doc(user.email.toLowerCase());
+    if (!(await lookup.get()).exists) await lookup.set({'uid': user.id});
   }
 }

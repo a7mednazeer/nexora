@@ -1,7 +1,7 @@
 {
  "skip": "Skip",
  "next": "Next",
- "start": "Get started",
+ "start": "Start chat",
  "tagline": "Everything connected. One intelligent experience.",
  "t1": "Plan your day",
  "b1": "Tasks, projects and reminders in one calm place.",
@@ -84,5 +84,10 @@
  "noProject": "No project",
  "noProjects": "No projects yet.",
  "dayEmpty": "Nothing due on this day.",
- "deleteProject": "Delete this project? Its tasks are kept."
+ "deleteProject": "Delete this project? Its tasks are kept.",
+ "newChat": "New chat",
+ "noChats": "No chats yet. Start one with an email address.",
+ "userNotFound": "No verified NEXORA user has that email.",
+ "message": "Message",
+ "send": "Send"
 }

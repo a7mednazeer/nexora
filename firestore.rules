@@ -47,5 +47,52 @@ service cloud.firestore {
         && request.resource.data.name.size() <= 80
         && request.resource.data.createdAt == request.time;
     }
+    function verified() {
+      return request.auth != null && request.auth.token.email_verified == true;
+    }
+
+    match /userLookup/{email} {
+      allow get: if verified();
+      allow create: if verified() && email == request.auth.token.email
+        && request.resource.data.keys().hasOnly(['uid'])
+        && request.resource.data.uid == request.auth.uid;
+    }
+
+    match /conversations/{id} {
+      function member(data) {
+        return verified() && request.auth.uid in data.members;
+      }
+      function emailMatches(data, i) {
+        return get(/databases/$(database)/documents/userLookup/$(data.emails[data.members[i]])).data.uid
+          == data.members[i];
+      }
+      allow read: if member(resource.data);
+      allow create: if member(request.resource.data)
+        && request.resource.data.keys().hasOnly(['members', 'emails', 'updatedAt'])
+        && request.resource.data.members.size() == 2
+        && id == request.resource.data.members[0] + '_' + request.resource.data.members[1]
+        && emailMatches(request.resource.data, 0)
+        && emailMatches(request.resource.data, 1);
+      allow update: if member(resource.data)
+        && request.resource.data.diff(resource.data).affectedKeys()
+          .hasOnly(['lastMessage', 'updatedAt'])
+        && request.resource.data.get('lastMessage', '') is string
+        && request.resource.data.get('lastMessage', '').size() <= 2000;
+
+      match /messages/{messageId} {
+        function inChat() {
+          return verified() && request.auth.uid in
+            get(/databases/$(database)/documents/conversations/$(id)).data.members;
+        }
+        allow read: if inChat();
+        allow create: if inChat()
+          && request.resource.data.keys().hasOnly(['senderId', 'text', 'sentAt'])
+          && request.resource.data.senderId == request.auth.uid
+          && request.resource.data.text is string
+          && request.resource.data.text.size() > 0
+          && request.resource.data.text.size() <= 2000
+          && request.resource.data.sentAt == request.time;
+      }
+    }
   }
 }

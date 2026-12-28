@@ -5,6 +5,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:nexora/app/app.dart';
 import 'package:nexora/features/authentication/domain/auth_repository.dart';
 import 'package:nexora/features/productivity/domain/task.dart';
+import 'package:nexora/features/communication/domain/chat.dart';
 import 'package:nexora/core/services/settings.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
@@ -73,18 +74,41 @@ class FakeTasks implements TasksRepository {
   }
 }
 
+class FakeChat implements ChatRepository {
+  final sent = <Message>[];
+  final _events = StreamController<List<Message>>.broadcast();
+  @override
+  Stream<List<Conversation>> conversations(String userId) =>
+      Stream.value(const []);
+  @override
+  Future<String?> start(AppUser me, String email) async => 'u1_u2';
+  @override
+  Stream<List<Message>> messages(String id) async* {
+    yield [...sent];
+    yield* _events.stream;
+  }
+
+  @override
+  Future<void> send(String id, String senderId, String text) async {
+    sent.insert(0, Message(id: '1', senderId: senderId, text: text));
+    _events.add([...sent]);
+  }
+}
+
 void main() {
   testWidgets('switches to RTL and remembers onboarding', (tester) async {
     SharedPreferences.setMockInitialValues({'locale': 'en'});
     final prefs = await SharedPreferences.getInstance();
     final profiles = FakeProfiles();
     final tasks = FakeTasks();
+    final chat = FakeChat();
     await tester.pumpWidget(ProviderScope(
       overrides: [
         prefsProvider.overrideWithValue(prefs),
         authProvider.overrideWithValue(FakeAuth()),
         profileProvider.overrideWithValue(profiles),
         tasksRepositoryProvider.overrideWithValue(tasks),
+        chatProvider.overrideWithValue(chat),
       ],
       child: const NexoraApp(),
     ));
@@ -137,6 +161,19 @@ void main() {
     await tester.tap(find.text('حفظ'));
     await tester.pumpAndSettle();
     expect(tasks.projects.single.name, 'NEXORA');
+
+    // Start a chat and send a message.
+    await tester.tap(find.byTooltip('التواصل'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.byType(FloatingActionButton));
+    await tester.pumpAndSettle();
+    await tester.enterText(find.byType(TextField), 'b@c.com');
+    await tester.tap(find.text('بدء'));
+    await tester.pumpAndSettle();
+    await tester.enterText(find.byType(TextField), 'مرحبا');
+    await tester.tap(find.byIcon(Icons.send));
+    await tester.pumpAndSettle();
+    expect(chat.sent.single.text, 'مرحبا');
     expect(prefs.getBool('onboarded'), isTrue);
   });
 }

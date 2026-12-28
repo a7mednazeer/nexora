@@ -7,6 +7,8 @@ import 'features/authentication/data/firebase_repositories.dart';
 import 'features/authentication/domain/auth_repository.dart';
 import 'features/productivity/data/firestore_tasks.dart';
 import 'features/productivity/domain/task.dart';
+import 'features/communication/data/firestore_chat.dart';
+import 'features/communication/domain/chat.dart';
 import 'firebase_options.dart';
 import 'core/services/settings.dart';
 
@@ -21,6 +23,7 @@ Future<void> main() async {
       authProvider.overrideWithValue(FirebaseAuthRepository()),
       profileProvider.overrideWithValue(FirestoreProfileRepository()),
       tasksRepositoryProvider.overrideWithValue(FirestoreTasks()),
+      chatProvider.overrideWithValue(FirestoreChat()),
     ],
     child: const NexoraApp(),
   ));

@@ -15,7 +15,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get next => 'Next';
 
   @override
-  String get start => 'Get started';
+  String get start => 'Start chat';
 
   @override
   String get tagline => 'Everything connected. One intelligent experience.';
@@ -266,4 +266,19 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get deleteProject => 'Delete this project? Its tasks are kept.';
+
+  @override
+  String get newChat => 'New chat';
+
+  @override
+  String get noChats => 'No chats yet. Start one with an email address.';
+
+  @override
+  String get userNotFound => 'No verified NEXORA user has that email.';
+
+  @override
+  String get message => 'Message';
+
+  @override
+  String get send => 'Send';
 }

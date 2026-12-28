@@ -55,15 +55,3 @@ class NotificationsScreen extends StatelessWidget {
     );
   }
 }
-
-class ConnectScreen extends StatelessWidget {
-  const ConnectScreen({super.key});
-  @override
-  Widget build(BuildContext context) {
-    final l = AppLocalizations.of(context)!;
-    return Scaffold(
-      appBar: AppBar(title: Text(l.connect)),
-      body: Center(child: Text(l.soon)),
-    );
-  }
-}

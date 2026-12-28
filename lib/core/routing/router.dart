@@ -2,6 +2,7 @@ import 'dart:async';
 import 'package:flutter/foundation.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
+import '../../features/communication/presentation/chat_screens.dart';
 import '../../features/authentication/domain/auth_repository.dart';
 import '../../features/authentication/presentation/login_screen.dart';
 import '../../features/authentication/presentation/verify_screen.dart';
@@ -49,7 +50,15 @@ final routerProvider = Provider<GoRouter>((ref) {
           GoRoute(
               path: 'notifications',
               builder: (_, __) => const NotificationsScreen()),
-          GoRoute(path: 'connect', builder: (_, __) => const ConnectScreen()),
+          GoRoute(
+              path: 'connect',
+              builder: (_, __) => const ConnectScreen(),
+              routes: [
+                GoRoute(
+                    path: ':id',
+                    builder: (_, state) =>
+                        ChatScreen(id: state.pathParameters['id']!)),
+              ]),
         ]),
   ]);
   ref.onDispose(() {

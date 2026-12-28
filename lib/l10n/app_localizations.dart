@@ -110,7 +110,7 @@ abstract class AppLocalizations {
   /// No description provided for @start.
   ///
   /// In en, this message translates to:
-  /// **'Get started'**
+  /// **'Start chat'**
   String get start;
 
   /// No description provided for @tagline.
@@ -610,6 +610,36 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Delete this project? Its tasks are kept.'**
   String get deleteProject;
+
+  /// No description provided for @newChat.
+  ///
+  /// In en, this message translates to:
+  /// **'New chat'**
+  String get newChat;
+
+  /// No description provided for @noChats.
+  ///
+  /// In en, this message translates to:
+  /// **'No chats yet. Start one with an email address.'**
+  String get noChats;
+
+  /// No description provided for @userNotFound.
+  ///
+  /// In en, this message translates to:
+  /// **'No verified NEXORA user has that email.'**
+  String get userNotFound;
+
+  /// No description provided for @message.
+  ///
+  /// In en, this message translates to:
+  /// **'Message'**
+  String get message;
+
+  /// No description provided for @send.
+  ///
+  /// In en, this message translates to:
+  /// **'Send'**
+  String get send;
 }
 
 class _AppLocalizationsDelegate
