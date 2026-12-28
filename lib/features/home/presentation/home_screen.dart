@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../core/services/settings.dart';
+import '../../authentication/domain/auth_repository.dart';
 import '../../../l10n/app_localizations.dart';
 
 class HomeScreen extends ConsumerStatefulWidget {
@@ -64,6 +65,11 @@ class _HomeState extends ConsumerState<HomeScreen> {
         selected: {Localizations.localeOf(context).languageCode},
         onSelectionChanged: (s) =>
             ref.read(localeProvider.notifier).set(s.first),
+      ),
+      const SizedBox(height: 32),
+      OutlinedButton(
+        onPressed: () => ref.read(authProvider).signOut(),
+        child: Text(l.signOut),
       ),
     ]);
   }

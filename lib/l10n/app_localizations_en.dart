@@ -70,4 +70,65 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get language => 'Language';
+
+  @override
+  String get email => 'Email';
+
+  @override
+  String get password => 'Password';
+
+  @override
+  String get signIn => 'Sign in';
+
+  @override
+  String get createAccount => 'Create account';
+
+  @override
+  String get haveAccount => 'I already have an account';
+
+  @override
+  String get noAccount => 'Create a new account';
+
+  @override
+  String get forgot => 'Forgot password?';
+
+  @override
+  String get google => 'Continue with Google';
+
+  @override
+  String get resetSent =>
+      'If an account exists for that email, a reset link is on its way.';
+
+  @override
+  String get verify => 'Open the link we emailed you to verify your address.';
+
+  @override
+  String get resend => 'Resend email';
+
+  @override
+  String get verified => 'I have verified';
+
+  @override
+  String get notYet => 'Your email isn\'t verified yet.';
+
+  @override
+  String get signOut => 'Sign out';
+
+  @override
+  String get errEmail => 'Enter a valid email address.';
+
+  @override
+  String get errPassword => 'Use at least 8 characters.';
+
+  @override
+  String get errCredentials => 'Email or password is incorrect.';
+
+  @override
+  String get errInUse => 'That email already has an account. Sign in instead.';
+
+  @override
+  String get errNetwork => 'No connection. Check your network and try again.';
+
+  @override
+  String get errGeneric => 'Something went wrong. Try again.';
 }

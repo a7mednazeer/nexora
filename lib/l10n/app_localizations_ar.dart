@@ -70,4 +70,65 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get language => 'اللغة';
+
+  @override
+  String get email => 'البريد الإلكتروني';
+
+  @override
+  String get password => 'كلمة المرور';
+
+  @override
+  String get signIn => 'تسجيل الدخول';
+
+  @override
+  String get createAccount => 'إنشاء حساب';
+
+  @override
+  String get haveAccount => 'لديّ حساب بالفعل';
+
+  @override
+  String get noAccount => 'إنشاء حساب جديد';
+
+  @override
+  String get forgot => 'هل نسيت كلمة المرور؟';
+
+  @override
+  String get google => 'المتابعة باستخدام Google';
+
+  @override
+  String get resetSent =>
+      'إذا كان هناك حساب بهذا البريد، فسيصلك رابط إعادة التعيين.';
+
+  @override
+  String get verify => 'افتح الرابط الذي أرسلناه إلى بريدك لتأكيد العنوان.';
+
+  @override
+  String get resend => 'إعادة إرسال الرسالة';
+
+  @override
+  String get verified => 'لقد أكدت بريدي';
+
+  @override
+  String get notYet => 'لم يتم تأكيد بريدك بعد.';
+
+  @override
+  String get signOut => 'تسجيل الخروج';
+
+  @override
+  String get errEmail => 'أدخل بريداً إلكترونياً صحيحاً.';
+
+  @override
+  String get errPassword => 'استخدم 8 أحرف على الأقل.';
+
+  @override
+  String get errCredentials => 'البريد أو كلمة المرور غير صحيحة.';
+
+  @override
+  String get errInUse => 'هذا البريد مسجل بالفعل. سجّل الدخول.';
+
+  @override
+  String get errNetwork => 'لا يوجد اتصال. تحقق من الشبكة وحاول مجدداً.';
+
+  @override
+  String get errGeneric => 'حدث خطأ. حاول مرة أخرى.';
 }

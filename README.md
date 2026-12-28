@@ -1,12 +1,14 @@
-# NEXORA: Sprint 01
+# NEXORA: Sprints 01 and 02
 
-1. `flutter create --org com.nexora --project-name nexora nexora`
+1. `flutter create --org com.nexora --project-name nexora nexora` (skip if done)
 2. Unzip these files into that folder, replacing existing ones.
-3. `flutter pub get && flutter gen-l10n`
-4. `flutter analyze && flutter test`
-5. `flutter run`
+3. `flutterfire configure` (creates `lib/firebase_options.dart`)
+4. Firebase console: enable Email/Password and Google sign-in, create a
+   Firestore database, and publish `firestore.rules`.
+5. Google sign-in: add your SHA-1 and SHA-256 fingerprints for Android, then
+   download the config again. For iOS, add the URL scheme from the Firebase
+   iOS setup instructions.
+6. `flutter pub get && flutter gen-l10n`
+7. `flutter analyze && flutter test`, then `flutter run`
 
-Once it builds, commit `pubspec.lock` and pin the `any` versions in `pubspec.yaml`.
-
-Not included yet: Firebase and authentication (Sprint 02), Inter font files,
-separate reusable input and card widgets, most of the planned tests.
+Not included yet: profile editing, App Check, security rules tests.
