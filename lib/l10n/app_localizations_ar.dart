@@ -348,4 +348,40 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get health => 'الصحة';
+
+  @override
+  String get products => 'المنتجات';
+
+  @override
+  String get wishlist => 'المفضلة';
+
+  @override
+  String get cart => 'السلة';
+
+  @override
+  String get searchProducts => 'ابحث عن منتج';
+
+  @override
+  String get all => 'الكل';
+
+  @override
+  String get addToCart => 'أضف إلى السلة';
+
+  @override
+  String get noProducts => 'لا يوجد شيء هنا بعد.';
+
+  @override
+  String get total => 'الإجمالي';
+
+  @override
+  String get outOfStock => 'نفدت الكمية';
+
+  @override
+  String get increase => 'زيادة الكمية';
+
+  @override
+  String get decrease => 'تقليل الكمية';
+
+  @override
+  String get unavailable => 'لم يعد متوفراً';
 }

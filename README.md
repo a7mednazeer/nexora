@@ -1,4 +1,4 @@
-# NEXORA: Sprints 01 to 08
+# NEXORA: Sprints 01 to 09
 
 1. `flutter create --org com.nexora --project-name nexora nexora` (skip if done)
 2. Unzip these files into that folder, replacing existing ones.
@@ -30,3 +30,10 @@ Get a key at gnews.io/register and add `--dart-define=GNEWS_KEY=your_key` to
 `flutter run`. The free plan is limited (delayed articles, daily quota); check
 its usage terms before releasing. The key is compiled into the app, so move
 these calls behind a Cloud Function before release.
+
+## Marketplace
+
+Add documents to a `products` collection in the Firebase console:
+`name` (string), `priceMinor` (number, 1999 means 19.99 USD), `currency`
+(e.g. `USD`), `stock` (number), and optionally `description`, `category`
+and `imageUrl` (https). Checkout and payments are not built.

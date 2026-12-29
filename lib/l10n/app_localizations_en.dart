@@ -348,4 +348,40 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get health => 'Health';
+
+  @override
+  String get products => 'Products';
+
+  @override
+  String get wishlist => 'Wishlist';
+
+  @override
+  String get cart => 'Cart';
+
+  @override
+  String get searchProducts => 'Search products';
+
+  @override
+  String get all => 'All';
+
+  @override
+  String get addToCart => 'Add to cart';
+
+  @override
+  String get noProducts => 'Nothing here yet.';
+
+  @override
+  String get total => 'Total';
+
+  @override
+  String get outOfStock => 'Out of stock';
+
+  @override
+  String get increase => 'Increase quantity';
+
+  @override
+  String get decrease => 'Decrease quantity';
+
+  @override
+  String get unavailable => 'No longer available';
 }

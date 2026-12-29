@@ -111,5 +111,17 @@
  "entertainment": "الترفيه",
  "sports": "الرياضة",
  "science": "العلوم",
- "health": "الصحة"
+ "health": "الصحة",
+ "products": "المنتجات",
+ "wishlist": "المفضلة",
+ "cart": "السلة",
+ "searchProducts": "ابحث عن منتج",
+ "all": "الكل",
+ "addToCart": "أضف إلى السلة",
+ "noProducts": "لا يوجد شيء هنا بعد.",
+ "total": "الإجمالي",
+ "outOfStock": "نفدت الكمية",
+ "increase": "زيادة الكمية",
+ "decrease": "تقليل الكمية",
+ "unavailable": "لم يعد متوفراً"
 }

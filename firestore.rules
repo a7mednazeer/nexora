@@ -113,5 +113,25 @@ service cloud.firestore {
         && request.resource.data.url is string
         && request.resource.data.url.size() <= 1500;
     }
+    // Catalog is managed from the console or a trusted backend only.
+    match /products/{productId} {
+      allow read: if verified();
+    }
+
+    match /users/{userId}/cart/{productId} {
+      allow read, delete: if verified() && request.auth.uid == userId;
+      allow create, update: if verified() && request.auth.uid == userId
+        && request.resource.data.keys().hasOnly(['quantity'])
+        && request.resource.data.quantity is int
+        && request.resource.data.quantity >= 1
+        && request.resource.data.quantity <= 99;
+    }
+
+    match /users/{userId}/wishlist/{productId} {
+      allow read, delete: if verified() && request.auth.uid == userId;
+      allow create, update: if verified() && request.auth.uid == userId
+        && request.resource.data.keys().hasOnly(['saved'])
+        && request.resource.data.saved == true;
+    }
   }
 }

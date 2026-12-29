@@ -13,6 +13,8 @@ import 'features/entertainment/data/movie_repository_impl.dart';
 import 'features/entertainment/domain/movie.dart';
 import 'features/discover/data/news_repository_impl.dart';
 import 'features/discover/domain/article.dart';
+import 'features/marketplace/data/firestore_market.dart';
+import 'features/marketplace/domain/product.dart';
 import 'firebase_options.dart';
 import 'core/services/settings.dart';
 
@@ -30,6 +32,7 @@ Future<void> main() async {
       chatProvider.overrideWithValue(FirestoreChat()),
       moviesProvider.overrideWithValue(TmdbFirestoreMovies()),
       newsProvider.overrideWithValue(GNewsFirestoreNews()),
+      marketProvider.overrideWithValue(FirestoreMarket()),
     ],
     child: const NexoraApp(),
   ));

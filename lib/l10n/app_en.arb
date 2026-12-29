@@ -111,5 +111,17 @@
  "entertainment": "Entertainment",
  "sports": "Sports",
  "science": "Science",
- "health": "Health"
+ "health": "Health",
+ "products": "Products",
+ "wishlist": "Wishlist",
+ "cart": "Cart",
+ "searchProducts": "Search products",
+ "all": "All",
+ "addToCart": "Add to cart",
+ "noProducts": "Nothing here yet.",
+ "total": "Total",
+ "outOfStock": "Out of stock",
+ "increase": "Increase quantity",
+ "decrease": "Decrease quantity",
+ "unavailable": "No longer available"
 }

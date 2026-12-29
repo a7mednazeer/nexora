@@ -8,6 +8,7 @@ import 'package:nexora/features/productivity/domain/task.dart';
 import 'package:nexora/features/communication/domain/chat.dart';
 import 'package:nexora/features/entertainment/domain/movie.dart';
 import 'package:nexora/features/discover/domain/article.dart';
+import 'package:nexora/features/marketplace/domain/product.dart';
 import 'package:nexora/core/services/settings.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
@@ -139,6 +140,31 @@ class FakeNews implements NewsRepository {
   }
 }
 
+class FakeMarket implements MarketRepository {
+  final cartItems = <String, int>{};
+  final _events = StreamController<Map<String, int>>.broadcast();
+  @override
+  Stream<List<Product>> products() => Stream.value(const [
+        Product(id: 'p1', name: 'Laptop', priceMinor: 100000, stock: 2),
+      ]);
+  @override
+  Stream<Map<String, int>> cart(String userId) async* {
+    yield {...cartItems};
+    yield* _events.stream;
+  }
+
+  @override
+  Stream<Set<String>> wishlist(String userId) => Stream.value({});
+  @override
+  Future<void> setQuantity(String userId, String id, int quantity) async {
+    cartItems[id] = quantity;
+    _events.add({...cartItems});
+  }
+
+  @override
+  Future<void> setWished(String userId, String id, bool wished) async {}
+}
+
 void main() {
   testWidgets('switches to RTL and remembers onboarding', (tester) async {
     SharedPreferences.setMockInitialValues({'locale': 'en'});
@@ -148,6 +174,7 @@ void main() {
     final chat = FakeChat();
     final movies = FakeMovies();
     final news = FakeNews();
+    final market = FakeMarket();
     await tester.pumpWidget(ProviderScope(
       overrides: [
         prefsProvider.overrideWithValue(prefs),
@@ -157,6 +184,7 @@ void main() {
         chatProvider.overrideWithValue(chat),
         moviesProvider.overrideWithValue(movies),
         newsProvider.overrideWithValue(news),
+        marketProvider.overrideWithValue(market),
       ],
       child: const NexoraApp(),
     ));
@@ -186,6 +214,9 @@ void main() {
     await tester.tap(find.byType(ListTile));
     await tester.pumpAndSettle();
     expect(find.byType(TabBar), findsOneWidget);
+    await tester.tap(find.byIcon(Icons.add_shopping_cart));
+    await tester.pumpAndSettle();
+    expect(market.cartItems['p1'], 1);
 
     // Create a task, then complete it.
     await tester.tap(find.widgetWithText(NavigationDestination, 'المهام'));
