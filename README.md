@@ -37,3 +37,8 @@ Add documents to a `products` collection in the Firebase console:
 `name` (string), `priceMinor` (number, 1999 means 19.99 USD), `currency`
 (e.g. `USD`), `stock` (number), and optionally `description`, `category`
 and `imageUrl` (https). Checkout and payments are not built.
+
+## Check the code without installing Flutter
+
+Push these files to a GitHub repository (include the hidden `.github` folder),
+then open the Actions tab. The CI workflow runs analysis and tests.
