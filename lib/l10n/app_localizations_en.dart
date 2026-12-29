@@ -306,4 +306,46 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get tmdbNotice =>
       'This product uses the TMDB API but is not endorsed or certified by TMDB.';
+
+  @override
+  String get headlines => 'Headlines';
+
+  @override
+  String get bookmarks => 'Bookmarks';
+
+  @override
+  String get searchNews => 'Search news';
+
+  @override
+  String get noArticles => 'No articles here yet.';
+
+  @override
+  String get newsError => 'News couldn\'t be loaded.';
+
+  @override
+  String get noNewsKey => 'Add a GNews key to load news (see README).';
+
+  @override
+  String get general => 'General';
+
+  @override
+  String get world => 'World';
+
+  @override
+  String get business => 'Business';
+
+  @override
+  String get technology => 'Technology';
+
+  @override
+  String get entertainment => 'Entertainment';
+
+  @override
+  String get sports => 'Sports';
+
+  @override
+  String get science => 'Science';
+
+  @override
+  String get health => 'Health';
 }

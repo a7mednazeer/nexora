@@ -104,5 +104,14 @@ service cloud.firestore {
         && request.resource.data.overview is string
         && request.resource.data.overview.size() <= 5000;
     }
+    match /users/{userId}/bookmarks/{bookmarkId} {
+      allow read, delete: if verified() && request.auth.uid == userId;
+      allow create, update: if verified() && request.auth.uid == userId
+        && request.resource.data.keys().hasOnly(['title', 'url', 'source'])
+        && request.resource.data.title is string
+        && request.resource.data.title.size() <= 500
+        && request.resource.data.url is string
+        && request.resource.data.url.size() <= 1500;
+    }
   }
 }

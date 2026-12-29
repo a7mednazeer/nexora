@@ -306,4 +306,46 @@ class AppLocalizationsAr extends AppLocalizations {
   @override
   String get tmdbNotice =>
       'This product uses the TMDB API but is not endorsed or certified by TMDB.';
+
+  @override
+  String get headlines => 'العناوين';
+
+  @override
+  String get bookmarks => 'المحفوظات';
+
+  @override
+  String get searchNews => 'ابحث في الأخبار';
+
+  @override
+  String get noArticles => 'لا توجد مقالات بعد.';
+
+  @override
+  String get newsError => 'تعذر تحميل الأخبار.';
+
+  @override
+  String get noNewsKey => 'أضف مفتاح GNews لتحميل الأخبار (راجع README).';
+
+  @override
+  String get general => 'عام';
+
+  @override
+  String get world => 'العالم';
+
+  @override
+  String get business => 'الأعمال';
+
+  @override
+  String get technology => 'التقنية';
+
+  @override
+  String get entertainment => 'الترفيه';
+
+  @override
+  String get sports => 'الرياضة';
+
+  @override
+  String get science => 'العلوم';
+
+  @override
+  String get health => 'الصحة';
 }

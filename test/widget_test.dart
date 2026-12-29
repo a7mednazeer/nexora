@@ -7,6 +7,7 @@ import 'package:nexora/features/authentication/domain/auth_repository.dart';
 import 'package:nexora/features/productivity/domain/task.dart';
 import 'package:nexora/features/communication/domain/chat.dart';
 import 'package:nexora/features/entertainment/domain/movie.dart';
+import 'package:nexora/features/discover/domain/article.dart';
 import 'package:nexora/core/services/settings.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
@@ -117,6 +118,27 @@ class FakeMovies implements MovieRepository {
   }
 }
 
+class FakeNews implements NewsRepository {
+  final saved = <Article>[];
+  final _events = StreamController<List<Article>>.broadcast();
+  @override
+  bool get configured => true;
+  @override
+  Future<List<Article>> find(String q, String category, String lang) async =>
+      const [Article(title: 'Launch', url: 'https://example.com/a')];
+  @override
+  Stream<List<Article>> bookmarks(String userId) async* {
+    yield [...saved];
+    yield* _events.stream;
+  }
+
+  @override
+  Future<void> setSaved(String userId, Article article, bool value) async {
+    value ? saved.add(article) : saved.clear();
+    _events.add([...saved]);
+  }
+}
+
 void main() {
   testWidgets('switches to RTL and remembers onboarding', (tester) async {
     SharedPreferences.setMockInitialValues({'locale': 'en'});
@@ -125,6 +147,7 @@ void main() {
     final tasks = FakeTasks();
     final chat = FakeChat();
     final movies = FakeMovies();
+    final news = FakeNews();
     await tester.pumpWidget(ProviderScope(
       overrides: [
         prefsProvider.overrideWithValue(prefs),
@@ -133,6 +156,7 @@ void main() {
         tasksRepositoryProvider.overrideWithValue(tasks),
         chatProvider.overrideWithValue(chat),
         moviesProvider.overrideWithValue(movies),
+        newsProvider.overrideWithValue(news),
       ],
       child: const NexoraApp(),
     ));
@@ -194,6 +218,13 @@ void main() {
     await tester.tap(find.byIcon(Icons.bookmark_border));
     await tester.pumpAndSettle();
     expect(movies.saved.single.title, 'Arrival');
+
+    // Bookmark an article.
+    await tester.tap(find.widgetWithText(Tab, 'الأخبار'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.byIcon(Icons.bookmark_border));
+    await tester.pumpAndSettle();
+    expect(news.saved.single.title, 'Launch');
 
     // Start a chat and send a message.
     await tester.tap(find.byTooltip('التواصل'));

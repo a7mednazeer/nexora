@@ -1,4 +1,4 @@
-# NEXORA: Sprints 01 to 07
+# NEXORA: Sprints 01 to 08
 
 1. `flutter create --org com.nexora --project-name nexora nexora` (skip if done)
 2. Unzip these files into that folder, replacing existing ones.
@@ -23,3 +23,10 @@ The token is compiled into the app, so move these calls behind a Cloud
 Function before release. Add the TMDB logo required by its attribution terms.
 For Android release builds, confirm `android/app/src/main/AndroidManifest.xml`
 declares the `INTERNET` permission.
+
+## News
+
+Get a key at gnews.io/register and add `--dart-define=GNEWS_KEY=your_key` to
+`flutter run`. The free plan is limited (delayed articles, daily quota); check
+its usage terms before releasing. The key is compiled into the app, so move
+these calls behind a Cloud Function before release.

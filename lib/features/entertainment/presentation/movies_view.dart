@@ -66,7 +66,7 @@ class _MoviesState extends ConsumerState<MoviesView> {
             : source.when(
                 loading: () =>
                     const Center(child: CircularProgressIndicator()),
-                error: (e, _) => Center(child: Text('${l.moviesError}\n$e')),
+                error: (_, __) => Center(child: Text(l.moviesError)),
                 data: (movies) => movies.isEmpty
                     ? Center(child: Text(l.noMovies))
                     : ListView(children: [

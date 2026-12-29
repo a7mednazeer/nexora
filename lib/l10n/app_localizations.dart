@@ -688,6 +688,90 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'This product uses the TMDB API but is not endorsed or certified by TMDB.'**
   String get tmdbNotice;
+
+  /// No description provided for @headlines.
+  ///
+  /// In en, this message translates to:
+  /// **'Headlines'**
+  String get headlines;
+
+  /// No description provided for @bookmarks.
+  ///
+  /// In en, this message translates to:
+  /// **'Bookmarks'**
+  String get bookmarks;
+
+  /// No description provided for @searchNews.
+  ///
+  /// In en, this message translates to:
+  /// **'Search news'**
+  String get searchNews;
+
+  /// No description provided for @noArticles.
+  ///
+  /// In en, this message translates to:
+  /// **'No articles here yet.'**
+  String get noArticles;
+
+  /// No description provided for @newsError.
+  ///
+  /// In en, this message translates to:
+  /// **'News couldn\'t be loaded.'**
+  String get newsError;
+
+  /// No description provided for @noNewsKey.
+  ///
+  /// In en, this message translates to:
+  /// **'Add a GNews key to load news (see README).'**
+  String get noNewsKey;
+
+  /// No description provided for @general.
+  ///
+  /// In en, this message translates to:
+  /// **'General'**
+  String get general;
+
+  /// No description provided for @world.
+  ///
+  /// In en, this message translates to:
+  /// **'World'**
+  String get world;
+
+  /// No description provided for @business.
+  ///
+  /// In en, this message translates to:
+  /// **'Business'**
+  String get business;
+
+  /// No description provided for @technology.
+  ///
+  /// In en, this message translates to:
+  /// **'Technology'**
+  String get technology;
+
+  /// No description provided for @entertainment.
+  ///
+  /// In en, this message translates to:
+  /// **'Entertainment'**
+  String get entertainment;
+
+  /// No description provided for @sports.
+  ///
+  /// In en, this message translates to:
+  /// **'Sports'**
+  String get sports;
+
+  /// No description provided for @science.
+  ///
+  /// In en, this message translates to:
+  /// **'Science'**
+  String get science;
+
+  /// No description provided for @health.
+  ///
+  /// In en, this message translates to:
+  /// **'Health'**
+  String get health;
 }
 
 class _AppLocalizationsDelegate

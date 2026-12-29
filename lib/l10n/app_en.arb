@@ -97,5 +97,19 @@
  "noMovies": "No movies here yet.",
  "moviesError": "Movies couldn't be loaded.",
  "noToken": "Add a TMDb token to load movies (see README).",
- "tmdbNotice": "This product uses the TMDB API but is not endorsed or certified by TMDB."
+ "tmdbNotice": "This product uses the TMDB API but is not endorsed or certified by TMDB.",
+ "headlines": "Headlines",
+ "bookmarks": "Bookmarks",
+ "searchNews": "Search news",
+ "noArticles": "No articles here yet.",
+ "newsError": "News couldn't be loaded.",
+ "noNewsKey": "Add a GNews key to load news (see README).",
+ "general": "General",
+ "world": "World",
+ "business": "Business",
+ "technology": "Technology",
+ "entertainment": "Entertainment",
+ "sports": "Sports",
+ "science": "Science",
+ "health": "Health"
 }

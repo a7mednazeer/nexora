@@ -5,6 +5,7 @@ import '../../../core/services/settings.dart';
 import '../../authentication/domain/auth_repository.dart';
 import '../../../l10n/app_localizations.dart';
 import 'modules.dart';
+import '../../discover/presentation/news_view.dart';
 import '../../entertainment/presentation/movies_view.dart';
 import '../../productivity/presentation/tasks_view.dart';
 
@@ -118,7 +119,7 @@ class _HomeState extends ConsumerState<HomeScreen> {
           Expanded(
             child: TabBarView(children: [
               Center(child: Text(l.soon)),
-              Center(child: Text(l.soon)),
+              const NewsView(),
               const MoviesView(),
             ]),
           ),
