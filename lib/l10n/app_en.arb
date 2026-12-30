@@ -123,5 +123,9 @@
  "outOfStock": "Out of stock",
  "increase": "Increase quantity",
  "decrease": "Decrease quantity",
- "unavailable": "No longer available"
+ "unavailable": "No longer available",
+ "stats": "Statistics",
+ "openTasks": "Open",
+ "overdue": "Overdue",
+ "dueSoon": "Due in 7 days"
 }

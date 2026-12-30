@@ -7,6 +7,7 @@ import '../domain/task.dart';
 import 'task_editor.dart';
 import 'task_tile.dart';
 import 'planning_tabs.dart';
+import 'stats_tab.dart';
 
 final tasksProvider = StreamProvider.autoDispose<List<Task>>((ref) {
   final user = ref.watch(authProvider).currentUser;
@@ -52,16 +53,17 @@ class TasksView extends StatelessWidget {
   Widget build(BuildContext context) {
     final l = AppLocalizations.of(context)!;
     return DefaultTabController(
-      length: 3,
+      length: 4,
       child: Column(children: [
         TabBar(tabs: [
           Tab(text: l.list),
           Tab(text: l.calendar),
           Tab(text: l.projects),
+          Tab(text: l.stats),
         ]),
         const Expanded(
           child: TabBarView(
-              children: [TaskListTab(), CalendarTab(), ProjectsTab()]),
+              children: [TaskListTab(), CalendarTab(), ProjectsTab(), StatsTab()]),
         ),
       ]),
     );

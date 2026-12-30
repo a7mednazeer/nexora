@@ -123,5 +123,9 @@
  "outOfStock": "نفدت الكمية",
  "increase": "زيادة الكمية",
  "decrease": "تقليل الكمية",
- "unavailable": "لم يعد متوفراً"
+ "unavailable": "لم يعد متوفراً",
+ "stats": "الإحصاءات",
+ "openTasks": "المفتوحة",
+ "overdue": "المتأخرة",
+ "dueSoon": "المستحقة خلال 7 أيام"
 }

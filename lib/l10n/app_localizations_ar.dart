@@ -384,4 +384,16 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get unavailable => 'لم يعد متوفراً';
+
+  @override
+  String get stats => 'الإحصاءات';
+
+  @override
+  String get openTasks => 'المفتوحة';
+
+  @override
+  String get overdue => 'المتأخرة';
+
+  @override
+  String get dueSoon => 'المستحقة خلال 7 أيام';
 }

@@ -384,4 +384,16 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get unavailable => 'No longer available';
+
+  @override
+  String get stats => 'Statistics';
+
+  @override
+  String get openTasks => 'Open';
+
+  @override
+  String get overdue => 'Overdue';
+
+  @override
+  String get dueSoon => 'Due in 7 days';
 }

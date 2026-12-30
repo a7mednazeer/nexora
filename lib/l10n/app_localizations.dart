@@ -844,6 +844,30 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'No longer available'**
   String get unavailable;
+
+  /// No description provided for @stats.
+  ///
+  /// In en, this message translates to:
+  /// **'Statistics'**
+  String get stats;
+
+  /// No description provided for @openTasks.
+  ///
+  /// In en, this message translates to:
+  /// **'Open'**
+  String get openTasks;
+
+  /// No description provided for @overdue.
+  ///
+  /// In en, this message translates to:
+  /// **'Overdue'**
+  String get overdue;
+
+  /// No description provided for @dueSoon.
+  ///
+  /// In en, this message translates to:
+  /// **'Due in 7 days'**
+  String get dueSoon;
 }
 
 class _AppLocalizationsDelegate
