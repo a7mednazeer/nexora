@@ -3,6 +3,12 @@ service cloud.firestore {
   match /databases/{database}/documents {
     // Anything not matched here is denied.
     match /users/{userId} {
+      allow update: if request.auth != null && request.auth.uid == userId
+        && request.auth.token.email_verified == true
+        && request.resource.data.diff(resource.data).affectedKeys()
+          .hasOnly(['displayName'])
+        && request.resource.data.displayName is string
+        && request.resource.data.displayName.size() <= 60;
       allow get: if request.auth != null && request.auth.uid == userId;
       allow create: if request.auth != null && request.auth.uid == userId
         && request.auth.token.email_verified == true
@@ -73,6 +79,25 @@ service cloud.firestore {
         && id == request.resource.data.members[0] + '_' + request.resource.data.members[1]
         && emailMatches(request.resource.data, 0)
         && emailMatches(request.resource.data, 1);
+      function emailOk(data, i) {
+        return i >= data.members.size() || emailMatches(data, i);
+      }
+      // Groups: auto ids only, so they cannot take a one-to-one chat's id.
+      allow create: if member(request.resource.data)
+        && !id.matches('.*_.*')
+        && request.resource.data.keys()
+          .hasOnly(['name', 'members', 'emails', 'updatedAt'])
+        && request.resource.data.name is string
+        && request.resource.data.name.size() > 0
+        && request.resource.data.name.size() <= 60
+        && request.resource.data.members.size() >= 3
+        && request.resource.data.members.size() <= 8
+        && request.resource.data.emails.size() == request.resource.data.members.size()
+        && request.resource.data.emails.keys().hasOnly(request.resource.data.members)
+        && emailOk(request.resource.data, 0) && emailOk(request.resource.data, 1)
+        && emailOk(request.resource.data, 2) && emailOk(request.resource.data, 3)
+        && emailOk(request.resource.data, 4) && emailOk(request.resource.data, 5)
+        && emailOk(request.resource.data, 6) && emailOk(request.resource.data, 7);
       allow update: if member(resource.data)
         && request.resource.data.diff(resource.data).affectedKeys()
           .hasOnly(['lastMessage', 'updatedAt'])

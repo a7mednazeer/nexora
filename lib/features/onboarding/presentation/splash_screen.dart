@@ -1,7 +1,9 @@
 import 'dart:async';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
+
 import '../../../core/services/settings.dart';
 import '../../../core/widgets/brand_mark.dart';
 import '../../../l10n/app_localizations.dart';
@@ -32,15 +34,20 @@ class _SplashState extends ConsumerState<SplashScreen> {
 
   @override
   Widget build(BuildContext context) => Scaffold(
-        body: Center(
-          child: Column(mainAxisSize: MainAxisSize.min, children: [
-            const BrandMark(),
-            const SizedBox(height: 20),
-            Text('NEXORA', style: Theme.of(context).textTheme.headlineMedium),
-            const SizedBox(height: 8),
-            Text(AppLocalizations.of(context)!.tagline,
-                textAlign: TextAlign.center),
-          ]),
-        ),
-      );
+    body: Center(
+      child: Column(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          const BrandMark(),
+          const SizedBox(height: 20),
+          Text('NEXORA', style: Theme.of(context).textTheme.headlineMedium),
+          const SizedBox(height: 8),
+          Text(
+            AppLocalizations.of(context)!.tagline,
+            textAlign: TextAlign.center,
+          ),
+        ],
+      ),
+    ),
+  );
 }

@@ -16,5 +16,6 @@ abstract interface class NewsRepository {
   Future<void> setSaved(String userId, Article article, bool saved);
 }
 
-final newsProvider =
-    Provider<NewsRepository>((ref) => throw UnimplementedError());
+final newsProvider = Provider<NewsRepository>(
+  (ref) => throw UnimplementedError(),
+);

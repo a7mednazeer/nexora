@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
+
 import '../../../core/services/settings.dart';
 import '../../../core/widgets/brand_mark.dart';
 import '../../../l10n/app_localizations.dart';
@@ -40,68 +41,82 @@ class _OnboardingState extends ConsumerState<OnboardingScreen> {
       body: SafeArea(
         child: Padding(
           padding: const EdgeInsets.all(20),
-          child: Column(children: [
-            Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
-              TextButton(
-                onPressed: () =>
-                    ref.read(localeProvider.notifier).set(arabic ? 'en' : 'ar'),
-                child: Text(arabic ? 'English' : 'العربية'),
-              ),
-              TextButton(onPressed: _finish, child: Text(l.skip)),
-            ]),
-            Expanded(
-              child: PageView(
-                controller: _pages,
-                onPageChanged: (i) => setState(() => _index = i),
+          child: Column(
+            children: [
+              Row(
+                mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
-                  for (final (icon, title, body) in slides)
-                    Center(
-                      child: SingleChildScrollView(
-                        child: Column(children: [
-                          BrandMark(size: 140, icon: icon),
-                          const SizedBox(height: 32),
-                          Text(title,
-                              style: text.headlineMedium,
-                              textAlign: TextAlign.center),
-                          const SizedBox(height: 12),
-                          Text(body,
-                              style: text.bodyLarge,
-                              textAlign: TextAlign.center),
-                        ]),
-                      ),
-                    ),
+                  TextButton(
+                    onPressed: () => ref
+                        .read(localeProvider.notifier)
+                        .set(arabic ? 'en' : 'ar'),
+                    child: Text(arabic ? 'English' : 'العربية'),
+                  ),
+                  TextButton(onPressed: _finish, child: Text(l.skip)),
                 ],
               ),
-            ),
-            Semantics(
-              label: '${_index + 1} / ${slides.length}',
-              child: Row(mainAxisAlignment: MainAxisAlignment.center, children: [
-                for (var i = 0; i < slides.length; i++)
-                  AnimatedContainer(
-                    duration: const Duration(milliseconds: 200),
-                    margin: const EdgeInsets.all(4),
-                    width: i == _index ? 24 : 8,
-                    height: 8,
-                    decoration: BoxDecoration(
-                      color: Theme.of(context)
-                          .colorScheme
-                          .primary
-                          .withValues(alpha: i == _index ? 1 : .3),
-                      borderRadius: BorderRadius.circular(4),
-                    ),
-                  ),
-              ]),
-            ),
-            const SizedBox(height: 20),
-            FilledButton(
-              onPressed: _index == slides.length - 1
-                  ? _finish
-                  : () => _pages.nextPage(
-                      duration: const Duration(milliseconds: 300),
-                      curve: Curves.easeOut),
-              child: Text(_index == slides.length - 1 ? l.start : l.next),
-            ),
-          ]),
+              Expanded(
+                child: PageView(
+                  controller: _pages,
+                  onPageChanged: (i) => setState(() => _index = i),
+                  children: [
+                    for (final (icon, title, body) in slides)
+                      Center(
+                        child: SingleChildScrollView(
+                          child: Column(
+                            children: [
+                              BrandMark(size: 140, icon: icon),
+                              const SizedBox(height: 32),
+                              Text(
+                                title,
+                                style: text.headlineMedium,
+                                textAlign: TextAlign.center,
+                              ),
+                              const SizedBox(height: 12),
+                              Text(
+                                body,
+                                style: text.bodyLarge,
+                                textAlign: TextAlign.center,
+                              ),
+                            ],
+                          ),
+                        ),
+                      ),
+                  ],
+                ),
+              ),
+              Semantics(
+                label: '${_index + 1} / ${slides.length}',
+                child: Row(
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  children: [
+                    for (var i = 0; i < slides.length; i++)
+                      AnimatedContainer(
+                        duration: const Duration(milliseconds: 200),
+                        margin: const EdgeInsets.all(4),
+                        width: i == _index ? 24 : 8,
+                        height: 8,
+                        decoration: BoxDecoration(
+                          color: Theme.of(context).colorScheme.primary
+                              .withValues(alpha: i == _index ? 1 : .3),
+                          borderRadius: BorderRadius.circular(4),
+                        ),
+                      ),
+                  ],
+                ),
+              ),
+              const SizedBox(height: 20),
+              FilledButton(
+                onPressed: _index == slides.length - 1
+                    ? _finish
+                    : () => _pages.nextPage(
+                        duration: const Duration(milliseconds: 300),
+                        curve: Curves.easeOut,
+                      ),
+                child: Text(_index == slides.length - 1 ? l.start : l.next),
+              ),
+            ],
+          ),
         ),
       ),
     );

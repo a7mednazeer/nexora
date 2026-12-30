@@ -1,4 +1,4 @@
-# NEXORA: Sprints 01 to 11
+# NEXORA: Sprints 01 to 12
 
 1. `flutter create --org com.nexora --project-name nexora nexora` (skip if done)
 2. Unzip these files into that folder, replacing existing ones.

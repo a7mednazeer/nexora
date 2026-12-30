@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+
 import '../../../l10n/app_localizations.dart';
 import '../../authentication/domain/auth_repository.dart';
 import '../domain/task.dart';
@@ -21,18 +22,23 @@ class TaskTile extends ConsumerWidget {
           final user = ref.read(authProvider).currentUser!;
           write(
             context,
-            ref.read(tasksRepositoryProvider).save(
-                user.id,
-                task.copyWith(
-                    status:
-                        v! ? TaskStatus.completed : TaskStatus.pending)),
+            ref
+                .read(tasksRepositoryProvider)
+                .save(
+                  user.id,
+                  task.copyWith(
+                    status: v! ? TaskStatus.completed : TaskStatus.pending,
+                  ),
+                ),
           );
         },
       ),
-      title: Text(task.title,
-          style: task.done
-              ? const TextStyle(decoration: TextDecoration.lineThrough)
-              : null),
+      title: Text(
+        task.title,
+        style: task.done
+            ? const TextStyle(decoration: TextDecoration.lineThrough)
+            : null,
+      ),
       subtitle: Text(
         [
           [l.low, l.medium, l.high][task.priority.index],

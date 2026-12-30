@@ -1,5 +1,6 @@
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:firebase_auth/firebase_auth.dart';
+
 import '../domain/auth_repository.dart';
 
 class FirebaseAuthRepository implements AuthRepository {
@@ -23,15 +24,18 @@ class FirebaseAuthRepository implements AuthRepository {
   Stream<AppUser?> changes() => _auth.userChanges().map(_map);
 
   @override
-  Future<void> signIn(String email, String password) => _guard(() =>
-      _auth.signInWithEmailAndPassword(email: email, password: password));
+  Future<void> signIn(String email, String password) => _guard(
+    () => _auth.signInWithEmailAndPassword(email: email, password: password),
+  );
 
   @override
   Future<void> register(String email, String password) => _guard(() async {
-        await _auth.createUserWithEmailAndPassword(
-            email: email, password: password);
-        await _auth.currentUser?.sendEmailVerification();
-      });
+    await _auth.createUserWithEmailAndPassword(
+      email: email,
+      password: password,
+    );
+    await _auth.currentUser?.sendEmailVerification();
+  });
 
   @override
   Future<void> signInWithGoogle() =>
@@ -47,18 +51,30 @@ class FirebaseAuthRepository implements AuthRepository {
 
   @override
   Future<bool> refreshVerification() => _guard(() async {
-        await _auth.currentUser?.reload();
-        final verified = _auth.currentUser?.emailVerified ?? false;
-        // Refresh the token so security rules see the new claim.
-        if (verified) await _auth.currentUser?.getIdToken(true);
-        return verified;
-      });
+    await _auth.currentUser?.reload();
+    final verified = _auth.currentUser?.emailVerified ?? false;
+    // Refresh the token so security rules see the new claim.
+    if (verified) await _auth.currentUser?.getIdToken(true);
+    return verified;
+  });
 
   @override
   Future<void> signOut() => _auth.signOut();
 }
 
 class FirestoreProfileRepository implements ProfileRepository {
+  @override
+  Future<String> displayName(String userId) async {
+    final doc = await FirebaseFirestore.instance.doc('users/$userId').get();
+    return doc.data()?['displayName'] as String? ?? '';
+  }
+
+  @override
+  Future<void> setDisplayName(String userId, String name) => FirebaseFirestore
+      .instance
+      .doc('users/$userId')
+      .update({'displayName': name});
+
   @override
   Future<void> ensure(AppUser user) async {
     final doc = FirebaseFirestore.instance.collection('users').doc(user.id);

@@ -1,7 +1,11 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 class AppUser {
-  const AppUser({required this.id, required this.email, required this.verified});
+  const AppUser({
+    required this.id,
+    required this.email,
+    required this.verified,
+  });
   final String id;
   final String email;
   final bool verified;
@@ -27,9 +31,13 @@ abstract interface class AuthRepository {
 
 abstract interface class ProfileRepository {
   Future<void> ensure(AppUser user);
+  Future<String> displayName(String userId);
+  Future<void> setDisplayName(String userId, String name);
 }
 
-final authProvider =
-    Provider<AuthRepository>((ref) => throw UnimplementedError());
-final profileProvider =
-    Provider<ProfileRepository>((ref) => throw UnimplementedError());
+final authProvider = Provider<AuthRepository>(
+  (ref) => throw UnimplementedError(),
+);
+final profileProvider = Provider<ProfileRepository>(
+  (ref) => throw UnimplementedError(),
+);

@@ -1,6 +1,8 @@
 import 'dart:async';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+
 import '../../../l10n/app_localizations.dart';
 import '../../authentication/domain/auth_repository.dart';
 import '../domain/task.dart';
@@ -21,21 +23,22 @@ final projectsProvider = StreamProvider.autoDispose<List<Project>>((ref) {
   return ref.watch(tasksRepositoryProvider).watchProjects(user.id);
 });
 
-void editTask(BuildContext context, [Task? task]) =>
-    showModalBottomSheet<void>(
-      context: context,
-      isScrollControlled: true,
-      useSafeArea: true,
-      builder: (_) => TaskEditor(task: task),
-    );
+void editTask(BuildContext context, [Task? task]) => showModalBottomSheet<void>(
+  context: context,
+  isScrollControlled: true,
+  useSafeArea: true,
+  builder: (_) => TaskEditor(task: task),
+);
 
 /// Writes are not awaited: offline, Firestore completes them only after sync.
 void write(BuildContext context, Future<void> operation) {
   final messenger = ScaffoldMessenger.of(context);
   final message = AppLocalizations.of(context)!.errSave;
-  unawaited(operation.catchError((Object _) {
-    messenger.showSnackBar(SnackBar(content: Text(message)));
-  }));
+  unawaited(
+    operation.catchError((Object _) {
+      messenger.showSnackBar(SnackBar(content: Text(message)));
+    }),
+  );
 }
 
 /// Open tasks first, then by due date (undated last), then by priority.
@@ -54,18 +57,28 @@ class TasksView extends StatelessWidget {
     final l = AppLocalizations.of(context)!;
     return DefaultTabController(
       length: 4,
-      child: Column(children: [
-        TabBar(tabs: [
-          Tab(text: l.list),
-          Tab(text: l.calendar),
-          Tab(text: l.projects),
-          Tab(text: l.stats),
-        ]),
-        const Expanded(
-          child: TabBarView(
-              children: [TaskListTab(), CalendarTab(), ProjectsTab(), StatsTab()]),
-        ),
-      ]),
+      child: Column(
+        children: [
+          TabBar(
+            tabs: [
+              Tab(text: l.list),
+              Tab(text: l.calendar),
+              Tab(text: l.projects),
+              Tab(text: l.stats),
+            ],
+          ),
+          const Expanded(
+            child: TabBarView(
+              children: [
+                TaskListTab(),
+                CalendarTab(),
+                ProjectsTab(),
+                StatsTab(),
+              ],
+            ),
+          ),
+        ],
+      ),
     );
   }
 }
@@ -83,7 +96,9 @@ class TaskListTab extends ConsumerWidget {
         onPressed: () => editTask(context),
         child: const Icon(Icons.add),
       ),
-      body: ref.watch(tasksProvider).when(
+      body: ref
+          .watch(tasksProvider)
+          .when(
             loading: () => const Center(child: CircularProgressIndicator()),
             error: (_, __) => Center(child: Text(l.errLoad)),
             data: (items) {

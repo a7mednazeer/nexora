@@ -396,4 +396,34 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get dueSoon => 'المستحقة خلال 7 أيام';
+
+  @override
+  String get cast => 'طاقم التمثيل';
+
+  @override
+  String get trailers => 'الإعلانات التشويقية';
+
+  @override
+  String get similar => 'أفلام مشابهة';
+
+  @override
+  String get newGroup => 'مجموعة جديدة';
+
+  @override
+  String get groupName => 'اسم المجموعة';
+
+  @override
+  String get memberEmails => 'عناوين بريد الأعضاء';
+
+  @override
+  String get groupHelp => 'افصل العناوين بفواصل. حتى 7 أشخاص.';
+
+  @override
+  String get displayName => 'الاسم الظاهر';
+
+  @override
+  String get changePassword => 'أرسل رابط إعادة تعيين كلمة المرور';
+
+  @override
+  String get savedDone => 'تم الحفظ.';
 }

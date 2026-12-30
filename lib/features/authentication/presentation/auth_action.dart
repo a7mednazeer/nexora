@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+
 import '../../../l10n/app_localizations.dart';
 import '../domain/auth_repository.dart';
 
@@ -6,8 +7,9 @@ import '../domain/auth_repository.dart';
 mixin AuthAction<T extends StatefulWidget> on State<T> {
   bool busy = false;
 
-  void say(String message) => ScaffoldMessenger.of(context)
-      .showSnackBar(SnackBar(content: Text(message)));
+  void say(String message) =>
+      ScaffoldMessenger.of(context)
+          .showSnackBar(SnackBar(content: Text(message)));
 
   Future<void> run(Future<void> Function() action) async {
     if (busy) return;
@@ -21,14 +23,13 @@ mixin AuthAction<T extends StatefulWidget> on State<T> {
       const cancelled = {
         'canceled',
         'web-context-canceled',
-        'web-context-cancelled'
+        'web-context-cancelled',
       };
       if (!cancelled.contains(code)) {
         say(switch (code) {
           'invalid-credential' ||
           'wrong-password' ||
-          'user-not-found' =>
-            l.errCredentials,
+          'user-not-found' => l.errCredentials,
           'email-already-in-use' => l.errInUse,
           'invalid-email' => l.errEmail,
           'network-request-failed' => l.errNetwork,

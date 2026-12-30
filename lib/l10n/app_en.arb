@@ -127,5 +127,15 @@
  "stats": "Statistics",
  "openTasks": "Open",
  "overdue": "Overdue",
- "dueSoon": "Due in 7 days"
+ "dueSoon": "Due in 7 days",
+ "cast": "Cast",
+ "trailers": "Trailers",
+ "similar": "Similar movies",
+ "newGroup": "New group",
+ "groupName": "Group name",
+ "memberEmails": "Member emails",
+ "groupHelp": "Separate emails with commas. Up to 7 people.",
+ "displayName": "Display name",
+ "changePassword": "Email me a password reset link",
+ "savedDone": "Saved."
 }

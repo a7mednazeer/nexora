@@ -1,7 +1,9 @@
 import 'dart:async';
+
 import 'package:flutter/foundation.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
+
 import '../../features/communication/presentation/chat_screens.dart';
 import '../../features/authentication/domain/auth_repository.dart';
 import '../../features/authentication/presentation/login_screen.dart';
@@ -30,37 +32,48 @@ final routerProvider = Provider<GoRouter>((ref) {
     unawaited(ensureProfile(user));
   });
 
-  final router = GoRouter(refreshListenable: refresh, redirect: (_, state) {
-    final path = state.matchedLocation;
-    if (path == '/' || path == '/onboarding') return null;
-    final user = auth.currentUser;
-    if (user == null) return path == '/login' ? null : '/login';
-    if (!user.verified) return path == '/verify' ? null : '/verify';
-    return path.startsWith('/home') ? null : '/home';
-  }, routes: [
-    GoRoute(path: '/login', builder: (_, __) => const LoginScreen()),
-    GoRoute(path: '/verify', builder: (_, __) => const VerifyScreen()),
-    GoRoute(path: '/', builder: (_, __) => const SplashScreen()),
-    GoRoute(path: '/onboarding', builder: (_, __) => const OnboardingScreen()),
-    GoRoute(
+  final router = GoRouter(
+    refreshListenable: refresh,
+    redirect: (_, state) {
+      final path = state.matchedLocation;
+      if (path == '/' || path == '/onboarding') return null;
+      final user = auth.currentUser;
+      if (user == null) return path == '/login' ? null : '/login';
+      if (!user.verified) return path == '/verify' ? null : '/verify';
+      return path.startsWith('/home') ? null : '/home';
+    },
+    routes: [
+      GoRoute(path: '/login', builder: (_, __) => const LoginScreen()),
+      GoRoute(path: '/verify', builder: (_, __) => const VerifyScreen()),
+      GoRoute(path: '/', builder: (_, __) => const SplashScreen()),
+      GoRoute(
+        path: '/onboarding',
+        builder: (_, __) => const OnboardingScreen(),
+      ),
+      GoRoute(
         path: '/home',
         builder: (_, __) => const HomeScreen(),
         routes: [
           GoRoute(path: 'search', builder: (_, __) => const SearchScreen()),
           GoRoute(
-              path: 'notifications',
-              builder: (_, __) => const NotificationsScreen()),
+            path: 'notifications',
+            builder: (_, __) => const NotificationsScreen(),
+          ),
           GoRoute(
-              path: 'connect',
-              builder: (_, __) => const ConnectScreen(),
-              routes: [
-                GoRoute(
-                    path: ':id',
-                    builder: (_, state) =>
-                        ChatScreen(id: state.pathParameters['id']!)),
-              ]),
-        ]),
-  ]);
+            path: 'connect',
+            builder: (_, __) => const ConnectScreen(),
+            routes: [
+              GoRoute(
+                path: ':id',
+                builder: (_, state) =>
+                    ChatScreen(id: state.pathParameters['id']!),
+              ),
+            ],
+          ),
+        ],
+      ),
+    ],
+  );
   ref.onDispose(() {
     sub.cancel();
     router.dispose();

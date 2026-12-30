@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+
 import '../theme/app_theme.dart';
 
 class BrandMark extends StatelessWidget {
@@ -8,15 +9,16 @@ class BrandMark extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => ExcludeSemantics(
-        child: Container(
-          width: size,
-          height: size,
-          decoration: BoxDecoration(
-            gradient:
-                const LinearGradient(colors: [AppTheme.violet, AppTheme.blue]),
-            borderRadius: BorderRadius.circular(size * .3),
-          ),
-          child: Icon(icon, color: Colors.white, size: size * .55),
+    child: Container(
+      width: size,
+      height: size,
+      decoration: BoxDecoration(
+        gradient: const LinearGradient(
+          colors: [AppTheme.violet, AppTheme.blue],
         ),
-      );
+        borderRadius: BorderRadius.circular(size * .3),
+      ),
+      child: Icon(icon, color: Colors.white, size: size * .55),
+    ),
+  );
 }

@@ -1,4 +1,5 @@
 import 'dart:async';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -29,6 +30,10 @@ class FakeAuth implements AuthRepository {
 }
 
 class FakeProfiles implements ProfileRepository {
+  @override
+  Future<String> displayName(String userId) async => '';
+  @override
+  Future<void> setDisplayName(String userId, String name) async {}
   final saved = <String>[];
   @override
   Future<void> ensure(AppUser user) async => saved.add(user.id);
@@ -84,6 +89,12 @@ class FakeChat implements ChatRepository {
   Stream<List<Conversation>> conversations(String userId) =>
       Stream.value(const []);
   @override
+  Future<String?> createGroup(
+    AppUser me,
+    String name,
+    List<String> emails,
+  ) async => null;
+  @override
   Future<String?> start(AppUser me, String email) async => 'u1_u2';
   @override
   Stream<List<Message>> messages(String id) async* {
@@ -104,8 +115,12 @@ class FakeMovies implements MovieRepository {
   @override
   bool get configured => true;
   @override
-  Future<List<Movie>> find(String query, String language) async =>
-      const [Movie(id: 1, title: 'Arrival')];
+  Future<MovieDetails> details(int id, String language) async =>
+      const MovieDetails();
+  @override
+  Future<List<Movie>> find(String query, String language) async => const [
+    Movie(id: 1, title: 'Arrival'),
+  ];
   @override
   Stream<List<Movie>> watchlist(String userId) async* {
     yield [...saved];
@@ -145,8 +160,8 @@ class FakeMarket implements MarketRepository {
   final _events = StreamController<Map<String, int>>.broadcast();
   @override
   Stream<List<Product>> products() => Stream.value(const [
-        Product(id: 'p1', name: 'Laptop', priceMinor: 100000, stock: 2),
-      ]);
+    Product(id: 'p1', name: 'Laptop', priceMinor: 100000, stock: 2),
+  ]);
   @override
   Stream<Map<String, int>> cart(String userId) async* {
     yield {...cartItems};
@@ -175,26 +190,30 @@ void main() {
     final movies = FakeMovies();
     final news = FakeNews();
     final market = FakeMarket();
-    await tester.pumpWidget(ProviderScope(
-      overrides: [
-        prefsProvider.overrideWithValue(prefs),
-        authProvider.overrideWithValue(FakeAuth()),
-        profileProvider.overrideWithValue(profiles),
-        tasksRepositoryProvider.overrideWithValue(tasks),
-        chatProvider.overrideWithValue(chat),
-        moviesProvider.overrideWithValue(movies),
-        newsProvider.overrideWithValue(news),
-        marketProvider.overrideWithValue(market),
-      ],
-      child: const NexoraApp(),
-    ));
+    await tester.pumpWidget(
+      ProviderScope(
+        overrides: [
+          prefsProvider.overrideWithValue(prefs),
+          authProvider.overrideWithValue(FakeAuth()),
+          profileProvider.overrideWithValue(profiles),
+          tasksRepositoryProvider.overrideWithValue(tasks),
+          chatProvider.overrideWithValue(chat),
+          moviesProvider.overrideWithValue(movies),
+          newsProvider.overrideWithValue(news),
+          marketProvider.overrideWithValue(market),
+        ],
+        child: const NexoraApp(),
+      ),
+    );
     await tester.pump(const Duration(seconds: 2));
     await tester.pumpAndSettle();
 
     await tester.tap(find.text('العربية'));
     await tester.pumpAndSettle();
-    expect(Directionality.of(tester.element(find.text('تخطي'))),
-        TextDirection.rtl);
+    expect(
+      Directionality.of(tester.element(find.text('تخطي'))),
+      TextDirection.rtl,
+    );
 
     await tester.tap(find.text('تخطي'));
     await tester.pumpAndSettle();

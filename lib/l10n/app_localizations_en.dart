@@ -396,4 +396,34 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get dueSoon => 'Due in 7 days';
+
+  @override
+  String get cast => 'Cast';
+
+  @override
+  String get trailers => 'Trailers';
+
+  @override
+  String get similar => 'Similar movies';
+
+  @override
+  String get newGroup => 'New group';
+
+  @override
+  String get groupName => 'Group name';
+
+  @override
+  String get memberEmails => 'Member emails';
+
+  @override
+  String get groupHelp => 'Separate emails with commas. Up to 7 people.';
+
+  @override
+  String get displayName => 'Display name';
+
+  @override
+  String get changePassword => 'Email me a password reset link';
+
+  @override
+  String get savedDone => 'Saved.';
 }

@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
+
 import '../../../l10n/app_localizations.dart';
 import 'modules.dart';
 
@@ -24,22 +25,26 @@ class _SearchState extends State<SearchScreen> {
       appBar: AppBar(
         title: TextField(
           autofocus: true,
-          decoration:
-              InputDecoration(hintText: l.search, border: InputBorder.none),
+          decoration: InputDecoration(
+            hintText: l.search,
+            border: InputBorder.none,
+          ),
           onChanged: (v) => setState(() => _query = v),
         ),
       ),
       body: results.isEmpty
           ? Center(child: Text(l.noResults))
-          : ListView(children: [
-              for (final m in results)
-                ListTile(
-                  leading: Icon(m.icon, color: m.color),
-                  title: Text(m.title),
-                  subtitle: Text(m.subtitle),
-                  onTap: () => context.pop(m.id),
-                ),
-            ]),
+          : ListView(
+              children: [
+                for (final m in results)
+                  ListTile(
+                    leading: Icon(m.icon, color: m.color),
+                    title: Text(m.title),
+                    subtitle: Text(m.subtitle),
+                    onTap: () => context.pop(m.id),
+                  ),
+              ],
+            ),
     );
   }
 }

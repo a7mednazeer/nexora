@@ -868,6 +868,66 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Due in 7 days'**
   String get dueSoon;
+
+  /// No description provided for @cast.
+  ///
+  /// In en, this message translates to:
+  /// **'Cast'**
+  String get cast;
+
+  /// No description provided for @trailers.
+  ///
+  /// In en, this message translates to:
+  /// **'Trailers'**
+  String get trailers;
+
+  /// No description provided for @similar.
+  ///
+  /// In en, this message translates to:
+  /// **'Similar movies'**
+  String get similar;
+
+  /// No description provided for @newGroup.
+  ///
+  /// In en, this message translates to:
+  /// **'New group'**
+  String get newGroup;
+
+  /// No description provided for @groupName.
+  ///
+  /// In en, this message translates to:
+  /// **'Group name'**
+  String get groupName;
+
+  /// No description provided for @memberEmails.
+  ///
+  /// In en, this message translates to:
+  /// **'Member emails'**
+  String get memberEmails;
+
+  /// No description provided for @groupHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'Separate emails with commas. Up to 7 people.'**
+  String get groupHelp;
+
+  /// No description provided for @displayName.
+  ///
+  /// In en, this message translates to:
+  /// **'Display name'**
+  String get displayName;
+
+  /// No description provided for @changePassword.
+  ///
+  /// In en, this message translates to:
+  /// **'Email me a password reset link'**
+  String get changePassword;
+
+  /// No description provided for @savedDone.
+  ///
+  /// In en, this message translates to:
+  /// **'Saved.'**
+  String get savedDone;
 }
 
 class _AppLocalizationsDelegate

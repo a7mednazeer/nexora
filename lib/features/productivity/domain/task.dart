@@ -32,14 +32,14 @@ class Task {
       dueDate!.isBefore(DateTime(now.year, now.month, now.day));
 
   Task copyWith({String? id, TaskStatus? status}) => Task(
-        id: id ?? this.id,
-        title: title,
-        description: description,
-        priority: priority,
-        status: status ?? this.status,
-        dueDate: dueDate,
-        projectId: projectId,
-      );
+    id: id ?? this.id,
+    title: title,
+    description: description,
+    priority: priority,
+    status: status ?? this.status,
+    dueDate: dueDate,
+    projectId: projectId,
+  );
 }
 
 class Project {
@@ -60,5 +60,6 @@ abstract interface class TasksRepository {
   Future<void> delete(String id);
 }
 
-final tasksRepositoryProvider =
-    Provider<TasksRepository>((ref) => throw UnimplementedError());
+final tasksRepositoryProvider = Provider<TasksRepository>(
+  (ref) => throw UnimplementedError(),
+);

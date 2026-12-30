@@ -2,13 +2,16 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
-final prefsProvider =
-    Provider<SharedPreferences>((ref) => throw UnimplementedError());
+final prefsProvider = Provider<SharedPreferences>(
+  (ref) => throw UnimplementedError(),
+);
 
 class ThemeController extends Notifier<ThemeMode> {
   @override
-  ThemeMode build() => ThemeMode.values.asNameMap()[
-          ref.read(prefsProvider).getString('theme')] ??
+  ThemeMode build() =>
+      ThemeMode.values.asNameMap()[ref
+          .read(prefsProvider)
+          .getString('theme')] ??
       ThemeMode.system;
 
   void set(ThemeMode mode) {
@@ -31,7 +34,9 @@ class LocaleController extends Notifier<Locale?> {
   }
 }
 
-final themeProvider =
-    NotifierProvider<ThemeController, ThemeMode>(ThemeController.new);
-final localeProvider =
-    NotifierProvider<LocaleController, Locale?>(LocaleController.new);
+final themeProvider = NotifierProvider<ThemeController, ThemeMode>(
+  ThemeController.new,
+);
+final localeProvider = NotifierProvider<LocaleController, Locale?>(
+  LocaleController.new,
+);

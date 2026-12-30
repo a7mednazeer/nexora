@@ -1,15 +1,16 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 class Product {
-  const Product(
-      {required this.id,
-      required this.name,
-      required this.priceMinor,
-      this.currency = 'USD',
-      this.description = '',
-      this.category = '',
-      this.imageUrl = '',
-      this.stock = 0});
+  const Product({
+    required this.id,
+    required this.name,
+    required this.priceMinor,
+    this.currency = 'USD',
+    this.description = '',
+    this.category = '',
+    this.imageUrl = '',
+    this.stock = 0,
+  });
   final String id;
   final String name;
 
@@ -34,5 +35,6 @@ abstract interface class MarketRepository {
   Future<void> setWished(String userId, String productId, bool wished);
 }
 
-final marketProvider =
-    Provider<MarketRepository>((ref) => throw UnimplementedError());
+final marketProvider = Provider<MarketRepository>(
+  (ref) => throw UnimplementedError(),
+);
